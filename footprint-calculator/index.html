@@ -2,16 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Aquarium Footprint Calculator | MattyO’s Ecos</title>
-<meta name="description" content="Free aquarium footprint calculator. Enter the dimensions of two fish tanks to compare their footprint, capacity and swimming length.">
+<title>Aquarium Footprint Calculator: Compare Fish Tank Sizes</title>
+<meta name="description" content="Compare two fish tanks by footprint, gallons and swimming length, drawn to scale. Includes a chart of common tank dimensions from 5.5 to 210 gallons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://tools.mattyosecos.com/footprint-calculator/">
 <link rel="icon" href="/favicon.png">
-<meta property="og:title" content="Aquarium Footprint Calculator | MattyO’s Ecos">
-<meta property="og:description" content="Free aquarium footprint calculator. Enter the dimensions of two fish tanks to compare their footprint, capacity and swimming length.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MattyO’s Ecos">
+<meta property="og:url" content="https://tools.mattyosecos.com/footprint-calculator/">
+<meta property="og:title" content="Aquarium Footprint Calculator: Compare Fish Tank Sizes">
+<meta property="og:description" content="Compare two fish tanks by footprint, gallons and swimming length, drawn to scale. Includes a chart of common tank dimensions from 5.5 to 210 gallons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aquarium Tools & Calculators", "item": "https://tools.mattyosecos.com/"}, {"@type": "ListItem", "position": 2, "name": "Aquarium Footprint Calculator"}]}</script>
 </head>
 <body>
 <header>
@@ -56,6 +60,9 @@
 .mo-key i.two{border:2px dashed var(--magenta);background:rgba(178,58,107,.15)}
 .mo-calc .mo-note{font-size:14px;margin-top:24px}
 @media(max-width:700px){.mo-tanks,.mo-result{grid-template-columns:1fr}.mo-tank{padding:18px}.mo-big{font-size:32px!important}}
+.mo-share{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.mo-share button{min-height:44px;padding:0 18px;border:1px solid var(--forest);border-radius:4px;background:none;color:var(--forest);font:600 16px Inter,sans-serif;cursor:pointer}
+.mo-share button:hover{background:var(--forest);color:#fff}
 </style>
 <h1>Aquarium Footprint Calculator</h1>
 <p class="mo-in">Enter the dimensions of two tanks to compare their footprint and capacity.</p>
@@ -63,6 +70,7 @@
 <div class="mo-tanks"></div>
 <div class="mo-result"><div aria-live="polite"><p class="mo-big"></p><p class="mo-sum"></p><p class="mo-more mo-vol"></p><p class="mo-more mo-len"></p></div>
 <div class="mo-draw"><svg role="img" aria-label="The two footprints drawn to scale, seen from above"></svg><p class="mo-key"><span><i></i><span class="mo-n0">Tank 1</span></span><span><i class="two"></i><span class="mo-n1">Tank 2</span></span><span>Seen from above, to scale</span></p></div></div>
+<div class="mo-share"><button type="button">Copy a link to this comparison</button><span role="status"></span></div>
 <p class="mo-note">Capacity is length × width × height, filled to the brim. If you measure the outside of the glass, the real water volume will be lower once you account for the glass, substrate, hardscape and the gap at the top. The size a tank is sold as is usually rounded, so it may not match exactly.</p>
 <script>
 (function(){
@@ -100,10 +108,61 @@ function calc(){
 function units(){root.querySelectorAll('.mo-u').forEach(function(e){e.textContent=unit});root.querySelectorAll('.mo-g').forEach(function(e){e.textContent=unit==='in'?'gal':'L'});fill(0);fill(1);calc()}
 root.addEventListener('input',function(e){var v=parseFloat(e.target.value),z=/^mo-s([01])$/.exec(e.target.id);if(z){sizes[z[1]]=v>0?(unit==='in'?v:v/3.785411784):0;calc();return}var m=/^mo-([01])([012])$/.exec(e.target.id);if(!m)return;tanks[m[1]][m[2]]=v>0?(unit==='in'?v:v/2.54):0;calc()});
 root.addEventListener('change',function(e){if(e.target.name==='mo-unit'){unit=e.target.value;units()}});
+function state(){return new URLSearchParams({u:unit,a:tanks[0].concat(sizes[0]).map(r4).join(','),b:tanks[1].concat(sizes[1]).map(r4).join(',')}).toString()}
+function r4(n){return +n.toFixed(4)}
+root.querySelector('.mo-share button').addEventListener('click',function(){
+ var u=location.origin+location.pathname+'#'+state(),s=root.querySelector('.mo-share span');
+ history.replaceState(null,'',u);
+ var fail=function(){s.textContent='Copy the link from your address bar.'};
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){s.textContent='Link copied.'},fail);else fail()});
+var q=new URLSearchParams(location.hash.slice(1));
+if(q.get('u')==='cm'){unit='cm';$('input[value=cm]').checked=true}
+['a','b'].forEach(function(k,t){(q.get(k)||'').split(',').slice(0,4).forEach(function(x,i){var v=parseFloat(x);if(v>0&&isFinite(v)){if(i<3)tanks[t][i]=v;else sizes[t]=v}})});
 units();
 })();
 </script>
 </div>
+<div class="guide">
+<h2>How to calculate an aquarium’s footprint</h2>
+<p>The footprint is the bottom area of the tank: length × width. A tank that is 36 inches long and 18 inches wide has a footprint of 36 × 18 = 648 square inches. Divide by 144 to get square feet, which makes that 4.5 square feet.</p>
+<p>Height adds water but not footprint. For capacity in US gallons, multiply length × width × height in inches and divide by 231.</p>
+<h2>Fish tank dimensions and footprint chart</h2>
+<p>Outside dimensions of common glass tanks, in inches. Other brands differ slightly, so measure your own tank if you need an exact number.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Fish tank dimensions and footprint chart"><table>
+<thead><tr><th scope="col">Tank</th><th scope="col">Length × width × height</th><th scope="col">Footprint</th><th scope="col">Square feet</th></tr></thead>
+<tbody>
+<tr><th scope="row">5.5 gallon</th><td>16 3/16 × 8 3/8 × 10 1/2</td><td>136 sq in</td><td>0.9 sq ft</td></tr>
+<tr><th scope="row">10 gallon</th><td>20 1/4 × 10 1/2 × 12 9/16</td><td>213 sq in</td><td>1.5 sq ft</td></tr>
+<tr><th scope="row">15 gallon</th><td>24 1/4 × 12 1/2 × 12 3/4</td><td>303 sq in</td><td>2.1 sq ft</td></tr>
+<tr><th scope="row">20 gallon high</th><td>24 1/4 × 12 1/2 × 16 3/4</td><td>303 sq in</td><td>2.1 sq ft</td></tr>
+<tr><th scope="row">20 gallon long</th><td>30 1/4 × 12 1/2 × 12 3/4</td><td>378 sq in</td><td>2.6 sq ft</td></tr>
+<tr><th scope="row">29 gallon</th><td>30 1/4 × 12 1/2 × 18 3/4</td><td>378 sq in</td><td>2.6 sq ft</td></tr>
+<tr><th scope="row">33 gallon long</th><td>48 1/4 × 12 3/4 × 13 3/8</td><td>615 sq in</td><td>4.3 sq ft</td></tr>
+<tr><th scope="row">38 gallon</th><td>36 1/4 × 12 5/8 × 19 3/4</td><td>458 sq in</td><td>3.2 sq ft</td></tr>
+<tr><th scope="row">40 gallon breeder</th><td>36 3/16 × 18 1/4 × 16 15/16</td><td>660 sq in</td><td>4.6 sq ft</td></tr>
+<tr><th scope="row">45 gallon</th><td>36 1/4 × 12 5/8 × 23 3/4</td><td>458 sq in</td><td>3.2 sq ft</td></tr>
+<tr><th scope="row">55 gallon</th><td>48 1/4 × 12 3/4 × 21</td><td>615 sq in</td><td>4.3 sq ft</td></tr>
+<tr><th scope="row">60 gallon breeder</th><td>48 1/2 × 18 1/2 × 16</td><td>897 sq in</td><td>6.2 sq ft</td></tr>
+<tr><th scope="row">65 gallon</th><td>36 3/8 × 18 3/8 × 25</td><td>668 sq in</td><td>4.6 sq ft</td></tr>
+<tr><th scope="row">75 gallon</th><td>48 1/2 × 18 1/2 × 21 1/8</td><td>897 sq in</td><td>6.2 sq ft</td></tr>
+<tr><th scope="row">90 gallon</th><td>48 1/2 × 18 1/2 × 25 1/8</td><td>897 sq in</td><td>6.2 sq ft</td></tr>
+<tr><th scope="row">125 gallon</th><td>72 1/2 × 18 1/2 × 23 1/8</td><td>1,341 sq in</td><td>9.3 sq ft</td></tr>
+<tr><th scope="row">150 gallon</th><td>72 1/2 × 18 1/2 × 29 1/2</td><td>1,341 sq in</td><td>9.3 sq ft</td></tr>
+<tr><th scope="row">210 gallon</th><td>72 1/2 × 24 1/2 × 29 5/8</td><td>1,776 sq in</td><td>12.3 sq ft</td></tr>
+</tbody></table></div>
+<p class="small">Dimensions are from <a href="https://www.aqueon.com/products/aquarium-starter-kits/-/media/F132B4285FB04BC485B095FCECCF50F0.ashx">Aqueon’s size sheet</a>. Footprints are worked out from them.</p>
+<h2>Same gallons, different footprint</h2>
+<h3>20 gallon long vs. 20 gallon high</h3>
+<p>Both are sold as 20 gallons, but the long has about 25% more footprint. It is 6 inches longer and 4 inches shorter in height.</p>
+<h3>40 gallon breeder vs. 55 gallon</h3>
+<p>The 40 breeder has about 7% more footprint than the 55, even though it holds less water. The 55 is a foot longer, and the 40 breeder is 5.5 inches wider from front to back.</p>
+<h3>75 gallon vs. 90 gallon</h3>
+<p>The footprint is the same, 897 square inches. The 90 is 4 inches taller.</p>
+</div>
+<div class="hub more"><h2>More calculators</h2>
+<ul class="list">
+<li><a href="/water-change-calculator/"><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M118 62h84l-10 80h-64z" fill="#F6F4EC"/><path d="M121.500 90q10-7 19.250 0t19.250 0 19.250 0 19.250 0L192 142h-64z" fill="#2F5D3A" fill-opacity=".55"/><path d="M118 62h84l-10 80h-64z" fill="none" stroke="#2F5D3A" stroke-width="5" stroke-linejoin="round"/><path d="M118 62c0-46 84-46 84 0" fill="none" stroke="#2F5D3A" stroke-width="5"/></svg><h2>Aquarium Water Change Calculator</h2><p>Find out how much water to change to lower your nitrate, and how many buckets that is.</p></a></li>
+</ul></div>
 </main>
 <footer>
 <a class="name" href="https://www.mattyosecos.com/">MattyO’s Ecos</a>
