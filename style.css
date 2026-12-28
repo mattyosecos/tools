@@ -19,11 +19,24 @@ footer div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font
 footer div a{color:#A3BF9E}
 :focus-visible{outline:3px solid #B23A6B;outline-offset:3px}
 @media(max-width:1000px){
-.name img{height:52px}
-#menu{display:block;background:none;border:0;padding:10px;color:inherit;font:16px Inter,sans-serif;cursor:pointer}
-nav{display:none;position:absolute;z-index:2;left:0;right:0;top:100%;flex-direction:column;background:#EAE6DA;padding:8px 24px 28px;font-size:22px;border-bottom:1px solid #1C211D}
-nav.open{display:flex}nav a{align-self:flex-start;padding:9px 0}
+nav{flex-wrap:wrap;justify-content:flex-end}
 main{padding-top:28px}}
+@media(max-width:799px){
+header{padding:22px 6vw}
+header .name{gap:8px;font-size:17.7px;letter-spacing:-.05em}
+.name img{height:39px;width:auto}
+header .name,#menu{position:relative;z-index:3}
+#menu{display:block;width:47px;height:44px;margin:-3px 0;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+#menu span{position:absolute;left:6px;top:21px;width:35px;height:1px;background:currentColor;transform:translateY(-6px);transition:transform .2s}
+#menu span+span{transform:translateY(6px)}
+#menu[aria-expanded=true] span{transform:rotate(45deg) scaleX(.8)}
+#menu[aria-expanded=true] span+span{transform:rotate(-45deg) scaleX(.8)}
+nav{display:none;position:fixed;z-index:2;inset:0;flex-flow:column;justify-content:flex-start;align-items:center;gap:0;overflow:auto;background:#EAE6DA;padding:84px 6vw 20px;font-size:min(8.5vw,40px);line-height:1}
+nav.open{display:flex}
+nav a{padding:11px 0;border:0}
+nav a:first-child{margin-top:auto}nav a:last-child{margin-bottom:auto}
+.locked{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){#menu span{transition:none}}
 .hub,.back{max-width:1072px;margin:0 auto}
 .back{margin-bottom:28px}
 .back a{color:#2F5D3A}

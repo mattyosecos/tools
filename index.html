@@ -14,13 +14,13 @@
 <meta property="og:description" content="Free aquarium calculators: compare the footprint and capacity of two fish tanks, and work out how much water to change to lower your nitrate.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=fcaa0768">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MattyO’s Ecos", "url": "https://tools.mattyosecos.com/"}</script>
 </head>
 <body>
 <header>
 <a class="name" href="https://www.mattyosecos.com/"><img src="/logo.svg" alt="" width="46" height="64">MattyO’s Ecos</a>
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 <nav id="nav"><a href="https://www.mattyosecos.com/">Home</a><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/portfolio">Portfolio</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="/" aria-current="page">Tools &amp; Calculators</a><a href="https://www.mattyosecos.com/contact-me">Contact Me</a></nav>
 </header>
 <main>
@@ -38,7 +38,10 @@
 </footer>
 <script>
 var b=document.getElementById('menu'),n=document.getElementById('nav');
-b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+function menu(o){n.classList.toggle('open',o);document.documentElement.classList.toggle('locked',o);b.setAttribute('aria-expanded',o);if(o)scrollTo(0,0)}
+b.addEventListener('click',function(){menu(!n.classList.contains('open'))});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')menu(false)});
+addEventListener('pageshow',function(){menu(false)});
 </script>
 </body>
 </html>
