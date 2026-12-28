@@ -35,3 +35,17 @@ main{padding-top:28px}}
 .list svg{display:block;width:100%;height:auto;background:#A3BF9E}
 .list h2{font-size:26px;letter-spacing:-.02em;margin:22px 22px 8px}
 .list p{margin:0 22px 24px}
+.guide{max-width:1072px;margin:72px auto 0}
+.guide>*{max-width:720px}
+.guide h2{font-size:clamp(28px,2.6vw,38px);margin:56px 0 14px}
+.guide h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:22px;line-height:1.2;margin:28px 0 6px}
+.guide p{font-size:18px;margin:0 0 14px}
+.guide .small{font-size:14px}
+.guide a{color:#2F5D3A}
+.scroll{overflow-x:auto;margin:20px 0 14px;background:#F6F4EC;border-radius:6px}
+.guide table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.guide th,.guide td{text-align:left;padding:11px 16px;border-top:1px solid #d9d5c7;white-space:nowrap;font-weight:400}
+.guide thead th{border-top:0;font-weight:600}
+.more{margin-top:72px}
+.more>h2{font-size:clamp(28px,2.6vw,38px);margin:0 0 20px}
+.more .list h2{font-size:26px}
