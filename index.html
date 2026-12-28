@@ -59,7 +59,6 @@ main{padding-top:28px}}
 .mo-calc h2{margin:0 0 12px}
 .mo-calc .mo-top{font-size:18px;margin:0 0 56px}
 .mo-calc .mo-in{font-size:18px;margin:0 0 24px;max-width:720px}
-.mo-calc .mo-in a{color:var(--forest);text-decoration:underline}
 .mo-calc fieldset{border:0;margin:0;padding:0;min-width:0}
 .mo-units{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px!important}
 .mo-units label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
@@ -89,22 +88,21 @@ main{padding-top:28px}}
 <h1>Tools &amp; Calculators</h1>
 <p class="mo-top">A few calculators for planning and maintaining aquariums. I’ll be adding more over time.</p>
 <h2>Aquarium Footprint Calculator</h2>
-<p class="mo-in">Enter the dimensions of two tanks to compare their footprint and capacity. I wrote about why this matters in <a href="https://www.mattyosecos.com/blog/why-aquarium-dimensions-matter-just-as-much-as-volume">Why Aquarium Dimensions Matter Just as Much as Volume</a>.</p>
+<p class="mo-in">Enter the dimensions of two tanks to compare their footprint and capacity.</p>
 <fieldset class="mo-units" aria-label="Units"><label><input type="radio" name="mo-unit" value="in" checked>Inches and gallons</label><label><input type="radio" name="mo-unit" value="cm">Centimeters and liters</label></fieldset>
 <div class="mo-tanks"></div>
 <div class="mo-result"><div aria-live="polite"><p class="mo-big"></p><p class="mo-sum"></p><p class="mo-more mo-vol"></p><p class="mo-more mo-len"></p></div>
-<div class="mo-draw"><svg role="img" aria-label="The two footprints drawn to scale, seen from above"></svg><p class="mo-key"><span><i></i>Tank 1</span><span><i class="two"></i>Tank 2</span><span>Seen from above, to scale</span></p></div></div>
-<p class="mo-note">Capacity is length × width × height, filled to the brim. If you measure the outside of the glass, the real water volume will be lower once you account for the glass, substrate, hardscape and the gap at the top. Store names like “40-gallon breeder” are rounded, so they won’t match exactly.</p>
+<div class="mo-draw"><svg role="img" aria-label="The two footprints drawn to scale, seen from above"></svg><p class="mo-key"><span><i></i><span class="mo-n0">Tank 1</span></span><span><i class="two"></i><span class="mo-n1">Tank 2</span></span><span>Seen from above, to scale</span></p></div></div>
+<p class="mo-note">Capacity is length × width × height, filled to the brim. If you measure the outside of the glass, the real water volume will be lower once you account for the glass, substrate, hardscape and the gap at the top. The size a tank is sold as is usually rounded, so it may not match exactly.</p>
 <script>
 (function(){
 var root=document.getElementById('footprint-calculator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-var P=[['20-gallon high',24,12,16],['20-gallon long',30,12,12],['29-gallon',30,12,18],['40-gallon breeder',36,18,16],['45-gallon (mine)',36,12,24],['55-gallon',48,13,21],['60-gallon (my ideal)',48,18,16]];
-var N=['Length','Width','Height'],unit='in',tanks=[P[0].slice(1),P[1].slice(1)];
+var N=['Length','Width','Height'],unit='in',tanks=[[0,0,0],[0,0,0]],sizes=[0,0];
 var $=function(s,e){return(e||root).querySelector(s)};
 function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
 var box=$('.mo-tanks');
-box.innerHTML=[0,1].map(function(t){var n=t+1;return '<div class="mo-tank'+(t?' two':'')+'"><h3>Tank '+n+'</h3><div class="mo-pre"><label for="mo-p'+t+'">Common size</label><select id="mo-p'+t+'"><option value="">Custom size</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p[0]+'</option>'}).join('')+'</select></div><div class="mo-dims">'+N.map(function(x,i){return '<div><label for="mo-'+t+i+'">'+x+' (<span class="mo-u"></span>)</label><input id="mo-'+t+i+'" type="number" min="0" step="any" inputmode="decimal" aria-label="Tank '+n+' '+x.toLowerCase()+'"></div>'}).join('')+'</div><dl class="mo-out"><div><dt>Footprint</dt><dd id="mo-f'+t+'"></dd></div><div><dt>Capacity</dt><dd id="mo-v'+t+'"></dd></div></dl></div>'}).join('');
-function fill(t){for(var i=0;i<3;i++){var v=tanks[t][i];$('#mo-'+t+i).value=v>0?+(unit==='in'?v:v*2.54).toFixed(unit==='in'?2:1):''}}
+box.innerHTML=[0,1].map(function(t){var n=t+1;return '<div class="mo-tank'+(t?' two':'')+'"><h3>Tank '+n+'</h3><div class="mo-pre"><label for="mo-s'+t+'">Tank size (<span class="mo-g"></span>, optional)</label><input id="mo-s'+t+'" type="number" min="0" step="any" inputmode="decimal" aria-label="Tank '+n+' size, optional"></div><div class="mo-dims">'+N.map(function(x,i){return '<div><label for="mo-'+t+i+'">'+x+' (<span class="mo-u"></span>)</label><input id="mo-'+t+i+'" type="number" min="0" step="any" inputmode="decimal" aria-label="Tank '+n+' '+x.toLowerCase()+'"></div>'}).join('')+'</div><dl class="mo-out"><div><dt>Footprint</dt><dd id="mo-f'+t+'"></dd></div><div><dt>Capacity</dt><dd id="mo-v'+t+'"></dd></div></dl></div>'}).join('');
+function fill(t){for(var i=0;i<3;i++){var v=tanks[t][i];$('#mo-'+t+i).value=v>0?+(unit==='in'?v:v*2.54).toFixed(unit==='in'?2:1):''}$('#mo-s'+t).value=sizes[t]>0?+(unit==='in'?sizes[t]:sizes[t]*3.785411784).toFixed(unit==='in'?2:1):''}
 function pct(a,b){var p=Math.abs(b/a-1)*100;return p<.05?'':(p<.1?'0.1':fmt(p,p<100?1:0))+'%'}
 function calc(){
  var F=[],V=[],ok=true,cm=unit==='cm';
@@ -113,14 +111,15 @@ function calc(){
   var gal=fmt(V[t],1)+' gal',l=fmt(V[t]*3.785411784,1)+' L',si=fmt(F[t],1)+' sq in',sf=fmt(F[t]/144,2)+' sq ft',sc=fmt(F[t]*6.4516,0)+' sq cm',sm=fmt(F[t]*.00064516,3)+' sq m';
   $('#mo-f'+t).innerHTML=good?(cm?sc+'<small>'+sm+'</small>':si+'<small>'+sf+'</small>'):'–';
   $('#mo-v'+t).innerHTML=good?(cm?l+'<small>'+gal+'</small>':gal+'<small>'+l+'</small>'):'–';
-  var m='';P.forEach(function(p,i){if(p[1]===d[0]&&p[2]===d[1]&&p[3]===d[2])m=i});$('#mo-p'+t).value=m;
  });
- $('.mo-draw').style.visibility=ok?'':'hidden';
+ $('.mo-draw').style.display=ok?'':'none';
+ var name=function(t){return 'Tank '+(t+1)+(sizes[t]>0?' ('+(cm?fmt(sizes[t]*3.785411784,1)+' L':fmt(sizes[t],1)+' gal')+')':'')};
+ $('.mo-n0').textContent=name(0);$('.mo-n1').textContent=name(1);
  var big=$('.mo-big'),sum=$('.mo-sum'),vol=$('.mo-vol'),len=$('.mo-len');
  if(!ok){big.textContent='Enter both tanks';sum.textContent='Fill in length, width and height for each tank to compare them.';vol.textContent=len.textContent='';return}
  var p=pct(F[0],F[1]),up=F[1]>F[0],k=cm?6.4516:1,u=cm?' sq cm':' sq in';
  big.textContent=p?p+(up?' increase':' decrease')+' in footprint':'Same footprint';
- sum.textContent=p?'Going from Tank 1 to Tank 2 '+(up?'adds ':'removes ')+fmt(Math.abs(F[1]-F[0])*k,cm?0:1)+u+' of bottom area.':'Both tanks have the same bottom area.';
+ sum.textContent=p?'Going from '+name(0)+' to '+name(1)+' '+(up?'adds ':'removes ')+fmt(Math.abs(F[1]-F[0])*k,cm?0:1)+u+' of bottom area.':'Both tanks have the same bottom area.';
  var q=pct(V[0],V[1]);vol.textContent=q?'Capacity: '+q+(V[1]>V[0]?' increase.':' decrease.'):'Capacity: no change.';
  var dl=tanks[1][0]-tanks[0][0],a=fmt(Math.abs(dl)*(cm?2.54:1),1);len.textContent='Swimming length: '+(a==='0'?'no change.':a+(cm?' cm':' in')+(dl>0?' longer.':' shorter.'));
  var W=Math.max(tanks[0][0],tanks[1][0]),H=Math.max(tanks[0][1],tanks[1][1]),s=W*.012;
@@ -128,9 +127,9 @@ function calc(){
  var g=$('.mo-draw svg');g.setAttribute('viewBox',[-s,-s,W+2*s,H+2*s].join(' '));
  g.innerHTML=r(tanks[0],'#2F5D3A',.25,'')+r(tanks[1],'#B23A6B',.15,' stroke-dasharray="'+s*3+' '+s*2+'"');
 }
-function units(){root.querySelectorAll('.mo-u').forEach(function(e){e.textContent=unit});fill(0);fill(1);calc()}
-root.addEventListener('input',function(e){var m=/^mo-([01])([012])$/.exec(e.target.id);if(!m)return;var v=parseFloat(e.target.value);tanks[m[1]][m[2]]=v>0?(unit==='in'?v:v/2.54):0;calc()});
-root.addEventListener('change',function(e){if(e.target.name==='mo-unit'){unit=e.target.value;units();return}var m=/^mo-p([01])$/.exec(e.target.id);if(m&&e.target.value!==''){tanks[m[1]]=P[e.target.value].slice(1);fill(+m[1]);calc()}});
+function units(){root.querySelectorAll('.mo-u').forEach(function(e){e.textContent=unit});root.querySelectorAll('.mo-g').forEach(function(e){e.textContent=unit==='in'?'gal':'L'});fill(0);fill(1);calc()}
+root.addEventListener('input',function(e){var v=parseFloat(e.target.value),z=/^mo-s([01])$/.exec(e.target.id);if(z){sizes[z[1]]=v>0?(unit==='in'?v:v/3.785411784):0;calc();return}var m=/^mo-([01])([012])$/.exec(e.target.id);if(!m)return;tanks[m[1]][m[2]]=v>0?(unit==='in'?v:v/2.54):0;calc()});
+root.addEventListener('change',function(e){if(e.target.name==='mo-unit'){unit=e.target.value;units()}});
 units();
 })();
 </script>
@@ -145,7 +144,6 @@ units();
 .mo-calc h2{margin:0 0 12px}
 .mo-calc .mo-top{font-size:18px;margin:0 0 56px}
 .mo-calc .mo-in{font-size:18px;margin:0 0 24px;max-width:720px}
-.mo-calc .mo-in a{color:var(--forest);text-decoration:underline}
 .mo-calc fieldset{border:0;margin:0;padding:0;min-width:0}
 .mo-units{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px!important}
 .mo-units label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
