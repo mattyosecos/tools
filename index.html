@@ -41,7 +41,7 @@ var b=document.getElementById('menu'),n=document.getElementById('nav');
 function menu(o){n.classList.toggle('open',o);document.documentElement.classList.toggle('locked',o);b.setAttribute('aria-expanded',o);if(o)scrollTo(0,0)}
 b.addEventListener('click',function(){menu(!n.classList.contains('open'))});
 document.addEventListener('keydown',function(e){if(e.key=='Escape')menu(false)});
-addEventListener('pageshow',function(){menu(false)});
+addEventListener('pageshow',function(e){if(e.persisted)menu(false)});
 </script>
 </body>
 </html>
