@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aquarium KH &amp; pH Calculator: Water Changes, Crushed Coral</title>
+<meta name="description" content="Work out your aquarium’s KH after a water change, which way pH should move, and a starting amount of crushed coral to raise KH and pH safely.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://tools.mattyosecos.com/kh-ph-calculator/">
+<link rel="icon" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MattyO’s Ecos">
+<meta property="og:url" content="https://tools.mattyosecos.com/kh-ph-calculator/">
+<meta property="og:title" content="Aquarium KH &amp; pH Calculator: Water Changes, Crushed Coral">
+<meta property="og:description" content="Work out your aquarium’s KH after a water change, which way pH should move, and a starting amount of crushed coral to raise KH and pH safely.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="/style.css?v=fcaa0768">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aquarium Tools & Calculators", "item": "https://tools.mattyosecos.com/"}, {"@type": "ListItem", "position": 2, "name": "Aquarium KH & pH Calculator"}]}</script>
+</head>
+<body>
+<header>
+<a class="name" href="https://www.mattyosecos.com/"><img src="/logo.svg" alt="" width="46" height="64">MattyO’s Ecos</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+<nav id="nav"><a href="https://www.mattyosecos.com/">Home</a><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/portfolio">Portfolio</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="/" aria-current="page">Tools &amp; Calculators</a><a href="https://www.mattyosecos.com/contact-me">Contact Me</a></nav>
+</header>
+<main>
+<p class="back"><a href="/">All tools &amp; calculators</a></p>
+<div class="mo-calc" id="kh-ph-calculator">
+<style>
+.mo-calc{--ink:#1C211D;--sage:#A3BF9E;--forest:#2F5D3A;--magenta:#B23A6B;--paper:#F6F4EC;--line:#8b9184;color:var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.5;max-width:1072px;margin:0 auto;text-align:left;scroll-margin-top:40px}
+.mo-calc *{box-sizing:border-box}
+.mo-calc h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:0;margin:0;color:var(--ink)}
+.mo-calc p{margin:0;font-size:16px}
+.mo-calc h1{margin:0 0 16px}
+.mo-calc h2{margin:0 0 12px}
+.mo-calc .mo-top{font-size:18px;margin:0 0 56px}
+.mo-calc .mo-in{font-size:18px;margin:0 0 24px;max-width:720px}
+.mo-calc fieldset{border:0;margin:0;padding:0;min-width:0}
+.mo-units{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px!important}
+.mo-units label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.mo-units input{accent-color:var(--forest);width:18px;height:18px;margin:0}
+.mo-tanks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mo-tank{background:var(--paper);border-top:5px solid var(--forest);border-radius:6px;padding:22px}
+.mo-tank.two{border-top-color:var(--magenta)}
+.mo-tank label{display:block;font-size:14px;margin:0 0 4px}
+.mo-tank select,.mo-tank input{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
+.mo-calc select:focus-visible,.mo-calc input:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.mo-pre{margin:14px 0}
+.mo-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mo-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0!important}
+.mo-out dt{font-size:14px;margin:0}
+.mo-out dd{margin:0;font-weight:600;font-size:19px;line-height:1.3}
+.mo-out small{display:block;font-weight:400;font-size:14px}
+.mo-result{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
+.mo-big{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:40px!important;line-height:1.1;margin:0 0 12px!important}
+.mo-calc .mo-more{margin-top:8px}
+.mo-calc .mo-note{font-size:14px;margin-top:24px}
+@media(max-width:700px){.mo-tanks,.mo-result{grid-template-columns:1fr}.mo-tank{padding:18px}.mo-big{font-size:32px!important}}
+.mo-water{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px;align-items:end}
+.mo-water label{display:block;font-size:14px;margin:0 0 4px}
+.mo-water input,.mo-how select{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
+.mo-cap{display:inline-block}.mo-cap::first-letter{text-transform:uppercase}
+.mo-how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mo-calc .mo-one{margin-top:14px}
+.mo-tank .mo-big{margin:20px 0 8px!important}
+@media(max-width:700px){.mo-water{grid-template-columns:1fr;gap:12px}}
+.mo-share{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.mo-share button{min-height:44px;padding:0 18px;border:1px solid var(--forest);border-radius:4px;background:none;color:var(--forest);font:600 16px Inter,sans-serif;cursor:pointer}
+.mo-share button:hover{background:var(--forest);color:#fff}
+.mo-water.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mo-coral{margin-top:20px;background:var(--paper);border-top:5px solid var(--sage);border-radius:6px;padding:22px}
+.mo-calc .mo-coral .mo-big{margin:14px 0 8px!important}
+.mo-coral p{max-width:720px}
+.mo-calc .mo-warn{margin-top:20px;padding:14px 18px;border:1px solid var(--magenta);border-radius:6px}
+.guide .wrap th,.guide .wrap td{white-space:normal;padding:11px 12px}
+.guide .wrap td:nth-child(n+3){white-space:nowrap}
+@media(max-width:900px){.mo-water.four{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.mo-water.four{grid-template-columns:1fr}.mo-coral{padding:18px}}
+</style>
+<h1>Aquarium KH &amp; pH Calculator</h1>
+<p class="mo-in">See how a water change moves your KH, which way your pH should follow, and how much crushed coral to start with if water changes can’t get you there.</p>
+<fieldset class="mo-units" aria-label="Water units"><label><input type="radio" name="mo-kunit" value="gal" checked>Gallons</label><label><input type="radio" name="mo-kunit" value="L">Liters</label></fieldset>
+<fieldset class="mo-units" aria-label="KH units"><label><input type="radio" name="mo-kscale" value="d" checked>dKH (degrees)</label><label><input type="radio" name="mo-kscale" value="ppm">ppm</label></fieldset>
+<div class="mo-water four">
+<div><label for="mo-kv">Water in the tank (<span class="mo-u">gal</span>)</label><input id="mo-kv" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
+<div><label for="mo-kc">Tank KH (<span class="mo-d">dKH</span>)</label><input id="mo-kc" type="number" min="0" step="any" inputmode="decimal" value="2"></div>
+<div><label for="mo-kr">KH of source water, like tap or RO (<span class="mo-d">dKH</span>)</label><input id="mo-kr" type="number" min="0" step="any" inputmode="decimal" value="6"></div>
+<div><label for="mo-kh">Tank pH (optional)</label><input id="mo-kh" type="number" min="0" max="14" step="any" inputmode="decimal"></div>
+</div>
+<div class="mo-tanks">
+<div class="mo-tank"><h3>Reach a target KH</h3>
+<div class="mo-one"><label for="mo-kt">Target KH (<span class="mo-d">dKH</span>)</label><input id="mo-kt" type="number" min="0" step="any" inputmode="decimal" value="4"></div>
+<div aria-live="polite"><p class="mo-big" id="mo-ka"></p><p id="mo-km"></p>
+<dl class="mo-out" id="mo-ko"><div><dt>Water to change in total</dt><dd id="mo-kg"></dd></div><div><dt>Each change</dt><dd id="mo-kb"></dd></div></dl></div></div>
+<div class="mo-tank two"><h3>Try a water change</h3>
+<div class="mo-how"><div><label for="mo-kx">Water changed</label><input id="mo-kx" type="number" min="0" step="any" inputmode="decimal" value="25"></div><div><label for="mo-kk">Measured in</label><select id="mo-kk"><option value="p">Percent</option><option value="v">Gallons</option></select></div></div>
+<div aria-live="polite"><p class="mo-big" id="mo-kn"></p><p id="mo-ks"></p>
+<dl class="mo-out" id="mo-kq"><div><dt>Water to change</dt><dd id="mo-ki"></dd></div><div><dt>pH should</dt><dd id="mo-kp"></dd></div></dl></div></div>
+</div>
+<div class="mo-coral"><h3>Crushed coral</h3><div aria-live="polite"><p class="mo-big" id="mo-ke"></p><p id="mo-kf"></p></div></div>
+<p class="mo-warn" id="mo-kw" role="status"></p>
+<div class="mo-share"><button type="button">Copy a link to these numbers</button><span role="status"></span></div>
+<p class="mo-note">Your source water is what you refill the tank with, like tap or RO. Use the actual amount of water in the tank, which is usually less than the size on the label. KH results are for right after the change. KH can drop again as the tank uses it up, and rocks or substrate with limestone in them can raise it. pH also depends on CO₂, so this shows a direction and not a number.</p>
+<script>
+(function(){
+var root=document.getElementById('kh-ph-calculator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+var L=3.785411784,LB=.45359237,D=17.85,unit='gal',sc='d',JUMP=Math.sqrt(10);
+function el(i){return root.querySelector('#mo-k'+i)}
+function num(i){var v=parseFloat(el(i).value);return v>=0&&isFinite(v)?v:NaN}
+function kh(i){return num(i)/(sc==='d'?1:D)}
+function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
+function deg(k){return sc==='d'?fmt(k,2)+' dKH':fmt(k*D,0)+' ppm'}
+function amount(g){return unit==='gal'?fmt(g,1)+' gal<small>'+fmt(g*L,1)+' L</small>':fmt(g*L,1)+' L<small>'+fmt(g,1)+' gal</small>'}
+// At the same CO2, a KH change of about 3 times moves pH by about 0.5.
+function big(a,b){a=Math.max(a,.5);b=Math.max(b,.5);return Math.max(a/b,b/a)>JUMP+1e-9}
+function split(f,C,R){for(var n=1;n<60;n++){var s=1-Math.pow(1-f,1/n);if(s<=.25+1e-9&&!big(C,C+s*(R-C)))break}return[n,s]}
+function show(a,m,o,b,msg,on){el(a).textContent=b;el(m).textContent=msg;el(o).style.display=on?'':'none'}
+function calc(){
+ var V=num('v')/(unit==='gal'?1:L),C=kh('c'),R=kh('r'),T=kh('t'),X=num('x'),H=num('h'),base=V>0&&!isNaN(C)&&!isNaN(R),same=Math.abs(R-C)<1e-9,up=false;
+ var A=function(b,m,on){show('a','m','o',b,m,on)},N=function(b,m,on){show('n','s','q',b,m,on)};
+ if(!base||isNaN(T))A('–','Fill in the tank, both KH readings and a target.');
+ else if(Math.abs(T-C)<1e-9)A('No change needed','Your KH is already at that target.');
+ else if(same)A('Won’t work','Your source water has the same KH as the tank, so a water change won’t move it.');
+ else if((T-C)*(R-C)<0)A('Won’t work','Your source water has a '+(R>C?'higher':'lower')+' KH than the tank, so a water change would move it the wrong way.');
+ else{var f=(T-C)/(R-C);
+  if(f>1+1e-9)A('Can’t get there','Your source water is '+deg(R)+', so water changes can’t take the tank past that.');
+  else if(f>.95)A('Not practical','That target is almost the same as your source water, so you would have to replace nearly all of the tank. Regular water changes will move it close over time.');
+  else{var s=split(f,C,R);
+   A(s[0]===1?fmt(f*100,1)+'% water change':s[0]+' changes of '+fmt(s[1]*100,1)+'%','Takes the tank from '+deg(C)+' to '+deg(T)+'.'+(s[0]===1?'':' Do them on different days so the pH moves gradually, and test between them.'),true);
+   el('g').innerHTML=amount(s[0]*s[1]*V);el('b').innerHTML=amount(s[1]*V)}}
+ if(base&&T>C)up=true;
+ if(!base||isNaN(X))N('–','Fill in the tank, both KH readings and a water change.');
+ else{var p=el('k').value==='p'?X/100:X/(unit==='gal'?1:L)/V;
+  if(p>1+1e-9)N('Too much','That’s more water than the tank holds.');
+  else{var E=C+p*(R-C),d=E-C,flat=Math.abs(d)<.05;if(d>=.05)up=true;
+   N(deg(E),'Expected KH after a '+fmt(p*100,1)+'% change'+(flat?', about the same as now.':', '+(d>0?'up ':'down ')+deg(Math.abs(d))+'.')+(big(C,E)?' That’s a big jump for one change. The pH could move more than 0.5, so split it up over several days.':''),p>0);
+   el('i').innerHTML=amount(p*V);el('p').innerHTML=flat?'Stay about the same':(d>0?'Move up':'Move down')+'<small>once CO₂ settles</small>'}}
+ var c='–',t='Fill in the water in the tank, its KH and a target.';
+ if(V>0&&!isNaN(C)&&!isNaN(T)){
+  if(T<=C+1e-9){c='Not needed';t='Crushed coral only raises KH, and your tank is already at or above that target.'}
+  else if(!isNaN(R)&&R>T&&(T-C)/(R-C)<=.95){c='Not needed yet';t='Your source water has enough KH to reach that target, so water changes alone can do it.'}
+  else if(H>=8.3){c='Won’t do much';t='Crushed coral barely dissolves once the pH is around 8.3 or higher.'}
+  else{var lb=V/10,kg=lb*LB;c='Start with up to '+(unit==='gal'?fmt(lb,lb<1?2:1)+' lb':kg<1?fmt(kg*1000,0)+' g':fmt(kg,1)+' kg');
+   t='That’s '+(unit==='gal'?kg<1?fmt(kg*1000,0)+' g':fmt(kg,1)+' kg':fmt(lb,lb<1?2:1)+' lb')+', from the common starting point of 1 lb per 10 gallons. It isn’t matched to your target, because how far coral raises KH depends on your water. You can begin with less. Rinse it, put it in a filter bag or mix it into the substrate, then test KH and pH every few days before adding more.'}}
+ el('e').textContent=c;el('f').textContent=t;
+ var w=up?(H<6?'A pH below 6 can mean the tank has run out of KH and ammonia has built up. ':'')+'Before you raise KH, test for ammonia. As pH goes up, more of any ammonia in the tank turns into its toxic form, so if you find some, go slowly with small water changes.':'';
+ el('w').textContent=w;el('w').style.display=w?'':'none';
+}
+function units(){root.querySelector('.mo-u').textContent=unit;el('k').options[1].text=unit==='gal'?'Gallons':'Liters';root.querySelectorAll('.mo-d').forEach(function(e){e.textContent=sc==='d'?'dKH':'ppm'})}
+function scale(ids,k,n){ids.forEach(function(i){var v=num(i);if(!isNaN(v))el(i).value=+(v*k).toFixed(n)})}
+root.addEventListener('input',calc);
+root.addEventListener('change',function(e){var v=e.target.value;
+ if(e.target.name==='mo-kunit'&&v!==unit){unit=v;scale(el('k').value==='v'?['v','x']:['v'],v==='L'?L:1/L,1);units()}
+ if(e.target.name==='mo-kscale'&&v!==sc){sc=v;scale(['c','r','t'],v==='ppm'?D:1/D,v==='ppm'?0:1);units()}
+ calc()});
+var F=['v','c','r','h','t','x'];
+function state(){var o={u:unit,s:sc,k:el('k').value};F.forEach(function(i){o[i]=el(i).value});return new URLSearchParams(o).toString()}
+root.querySelector('.mo-share button').addEventListener('click',function(){
+ var u=location.origin+location.pathname+'#'+state(),s=root.querySelector('.mo-share span');
+ history.replaceState(null,'',u);
+ var fail=function(){s.textContent='Copy the link from your address bar.'};
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){s.textContent='Link copied.'},fail);else fail()});
+var q=new URLSearchParams(location.hash.slice(1));
+if(q.get('u')==='L'){unit='L';root.querySelector('input[value=L]').checked=true}
+if(q.get('s')==='ppm'){sc='ppm';root.querySelector('input[value=ppm]').checked=true}
+if(q.get('k')==='v')el('k').value='v';
+F.forEach(function(i){if(q.has(i)){var v=parseFloat(q.get(i));el(i).value=v>=0&&isFinite(v)?v:''}});
+units();calc();
+})();
+</script>
+</div>
+<div class="guide">
+<h2>How KH and pH work together</h2>
+<p>KH, or carbonate hardness, measures the carbonates in your water. They neutralize acid, which keeps pH steady. Fish waste and the bacteria in your filter keep adding acid, so KH gets used up over time. When it runs out, pH can drop fast.</p>
+<p>pH mostly comes down to two things: KH pushes it up, and CO₂ pushes it down. If CO₂ stays the same, raising KH raises pH. CO₂ changes through the day as plants use it and everything in the tank breathes it out, so pH is usually lowest in the morning.</p>
+<h2>How to calculate KH after a water change</h2>
+<p>KH averages out when you mix water, so the math is reliable. pH doesn’t. Mixing two waters can even <a href="https://www.usgs.gov/publications/mixing-carbonate-waters">give a pH lower than either one</a> in extreme cases, which is why this calculator doesn’t predict an exact pH.</p>
+<p><strong>KH after a change</strong> = tank KH + percent changed × (source KH − tank KH)</p>
+<p>For example, a 25% change in a tank at 2 dKH, using tap water at 6 dKH, gives 2 + 0.25 × (6 − 2) = 3 dKH.</p>
+<h2>What KH should an aquarium have?</h2>
+<p>It depends on what you keep, and good sources don’t fully agree. These are for freshwater.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Recommended KH ranges"><table class="wrap">
+<thead><tr><th scope="col">Source</th><th scope="col">For</th><th scope="col">dKH</th><th scope="col">ppm</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://ask.ifas.ufl.edu/publication/FA031">University of Florida</a></th><td>Filter bacteria struggle below this</td><td>1.1</td><td>20</td></tr>
+<tr><th scope="row"><a href="https://vin.com/doc/?id=8249984">Veterinary Information Network</a></th><td>Most freshwater fish</td><td>3.4–4.5</td><td>60–80</td></tr>
+<tr><th scope="row"><a href="https://www.aquariumcoop.com/blogs/aquarium/kh">Aquarium Co-Op</a></th><td>Typical freshwater tanks</td><td>4–8</td><td>70–140</td></tr>
+<tr><th scope="row"><a href="https://merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-in-aquatic-systems">Merck Veterinary Manual</a></th><td>Freshwater systems</td><td>5.6 or more</td><td>100 or more</td></tr>
+<tr><th scope="row"><a href="https://vin.com/doc/?id=8249984">Veterinary Information Network</a></th><td>Rift Lake cichlids</td><td>6.7–11.2</td><td>120–200</td></tr>
+</tbody></table></div>
+<p>Some fish, shrimp and plants come from soft, acidic water and do better with less. Look up your own species, and don’t chase a number if everything in the tank is healthy and stable.</p>
+<h2>How to raise KH and pH safely</h2>
+<p><strong>Start with water changes.</strong> If your source water has more KH than the tank, regular water changes bring it up a little at a time and remove built-up waste too.</p>
+<p><strong>Add crushed coral if your source water is low.</strong> It’s mostly calcium carbonate, which dissolves slowly and faster in more acidic water. As the pH rises, it slows down. It also raises GH. <a href="https://www.aquariumcoop.com/blogs/aquarium/kh">Aquarium Co-Op suggests</a> starting with 1 pound per 10 gallons.</p>
+<p><strong>Go slowly.</strong> The <a href="https://vin.com/doc/?id=8249984">Veterinary Information Network’s water quality guide</a> says to raise pH by no more than 0.5 a day. When you enter a target, this calculator splits the work into changes of 25% or less for that reason.</p>
+<p><strong>Check ammonia first.</strong> In the <a href="https://ask.ifas.ufl.edu/publication/FA031">University of Florida’s ammonia table</a>, about ten times as much of the ammonia is in its toxic form at pH 8 as at pH 7.</p>
+<h2>Common questions</h2>
+<h3>Why isn’t there an exact amount of crushed coral?</h3>
+<p>The weight you add doesn’t set your KH. Raising 10 gallons by 1 dKH only takes about 0.7 grams of dissolved calcium carbonate, far less than the pound you’d start with. What matters is how fast it dissolves, and that depends on your pH, water flow, the size of the pieces and how often you change water.</p>
+<h3>Can I use baking soda to raise KH?</h3>
+<p>It does raise KH, and the Merck Veterinary Manual lists it for small systems. But it dissolves right away instead of slowly like coral, so it’s easier to change the water too quickly. This calculator leaves it out and sticks to water changes and crushed coral.</p>
+<h3>How do I lower KH or pH?</h3>
+<p>Mix in water with a lower KH, like RO, a little at a time. Enter the KH of your mixed water as the source water. RO has almost no KH, so using only RO for every change can leave the tank without enough to hold its pH steady.</p>
+<h3>Why does my tap water’s pH change after it sits out?</h3>
+<p>Tap water often holds a different amount of CO₂ than water open to the air. As it evens out, the pH moves, even though the KH stays the same. Let a cup sit for a day before testing to see where it settles.</p>
+<h3>How do I convert dKH to ppm?</h3>
+<p>Multiply dKH by 17.85 to get ppm as calcium carbonate (CaCO₃), which is how most test strips show it. So 4 dKH is about 71 ppm. Some test kits call KH “alkalinity.”</p>
+</div>
+<div class="hub more"><h2>More calculators</h2>
+<ul class="list">
+<li><a href="/footprint-calculator/"><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M24 150L96 150L124 126L124 34L52 34L24 58z" fill="#F6F4EC" fill-opacity=".55"/><path d="M24 150L96 150L124 126L124 52L52 52L24 76z" fill="#F6F4EC" fill-opacity=".5"/><path d="M52 126L52 34" fill="none" stroke="#2F5D3A" stroke-width="2"/><path d="M24 150L96 150L124 126L52 126z" fill="#2F5D3A" fill-opacity=".45" stroke="#2F5D3A" stroke-width="5" stroke-linejoin="round" stroke-dasharray="10 6"/><path d="M24 150L24 58L96 58L96 150M24 58L52 34L124 34L96 58M124 34L124 126" fill="none" stroke="#2F5D3A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M144 150L258 150L300 114L300 56L186 56L144 92z" fill="#F6F4EC" fill-opacity=".55"/><path d="M144 150L258 150L300 114L300 68L186 68L144 104z" fill="#F6F4EC" fill-opacity=".5"/><path d="M186 114L186 56" fill="none" stroke="#2F5D3A" stroke-width="2"/><path d="M144 150L258 150L300 114L186 114z" fill="#B23A6B" fill-opacity=".45" stroke="#B23A6B" stroke-width="5" stroke-linejoin="round" stroke-dasharray="10 6"/><path d="M144 150L144 92L258 92L258 150M144 92L186 56L300 56L258 92M300 56L300 114" fill="none" stroke="#2F5D3A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg><h2>Aquarium Footprint Calculator</h2><p>Compare the footprint and capacity of two tanks from their dimensions.</p></a></li>
+<li><a href="/water-change-calculator/"><svg viewBox="0 0 320 180" aria-hidden="true"><rect x="62" y="34" width="150" height="100" fill="#F6F4EC"/><path d="M62 86q9.400-6 18.750 0t18.750 0 18.750 0 18.750 0 18.750 0 18.750 0 18.750 0 18.750 0V134H62z" fill="#2F5D3A" fill-opacity=".5"/><path d="M62 122h150v12H62z" fill="#4B3A2C"/><path d="M92 122c-8-14 6-18-1-30M104 122c7-9-4-14 3-24" fill="none" stroke="#2F5D3A" stroke-width="5" stroke-linecap="round"/><path d="M62 34v100h150V34" fill="none" stroke="#2F5D3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 82V38q0-20 20-20h30q20 0 20 20v112" fill="none" stroke="#B23A6B" stroke-width="7" stroke-linecap="round"/><rect x="163" y="78" width="18" height="38" rx="3" fill="#F6F4EC" fill-opacity=".75" stroke="#B23A6B" stroke-width="4"/><path d="M242 158c-5 7-5 11 0 11s5-4 0-11z" fill="#2F5D3A"/></svg><h2>Aquarium Water Change Calculator</h2><p>Find out how much water to change to lower your nitrate, nitrite or ammonia, and how many buckets that is.</p></a></li>
+</ul></div>
+</main>
+<footer>
+<a class="name" href="https://www.mattyosecos.com/">MattyO’s Ecos</a>
+<p>See my setups, blog posts, and plants and snails for sale at <a href="https://www.mattyosecos.com/">mattyosecos.com</a>.</p>
+<div><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="https://www.mattyosecos.com/contact-me">Contact</a><a href="https://www.instagram.com/mattyos_ecos/">Instagram</a></div>
+</footer>
+<script>
+var b=document.getElementById('menu'),n=document.getElementById('nav');
+function menu(o){n.classList.toggle('open',o);document.documentElement.classList.toggle('locked',o);b.setAttribute('aria-expanded',o);if(o)scrollTo(0,0)}
+b.addEventListener('click',function(){menu(!n.classList.contains('open'))});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')menu(false)});
+addEventListener('pageshow',function(e){if(e.persisted)menu(false)});
+</script>
+</body>
+</html>
