@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Aquarium Water Change Calculator: Lower Your Nitrate</title>
-<meta name="description" content="Find out what percent of your aquarium water to change to reach a target nitrate level, in gallons, liters and buckets. Accounts for nitrate in tap water.">
+<title>Aquarium Water Change Calculator: Nitrate, Nitrite, Ammonia</title>
+<meta name="description" content="Find out what percent of your aquarium water to change to reach a target nitrate, nitrite or ammonia level, in gallons, liters and buckets. Accounts for your tap water.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://tools.mattyosecos.com/water-change-calculator/">
 <link rel="icon" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MattyO’s Ecos">
 <meta property="og:url" content="https://tools.mattyosecos.com/water-change-calculator/">
-<meta property="og:title" content="Aquarium Water Change Calculator: Lower Your Nitrate">
-<meta property="og:description" content="Find out what percent of your aquarium water to change to reach a target nitrate level, in gallons, liters and buckets. Accounts for nitrate in tap water.">
+<meta property="og:title" content="Aquarium Water Change Calculator: Nitrate, Nitrite, Ammonia">
+<meta property="og:description" content="Find out what percent of your aquarium water to change to reach a target nitrate, nitrite or ammonia level, in gallons, liters and buckets. Accounts for your tap water.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
 <link rel="stylesheet" href="/style.css?v=fcaa0768">
@@ -59,6 +59,7 @@
 .mo-water{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px;align-items:end}
 .mo-water label{display:block;font-size:14px;margin:0 0 4px}
 .mo-water input,.mo-how select{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
+.mo-cap{display:inline-block}.mo-cap::first-letter{text-transform:uppercase}
 .mo-how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .mo-calc .mo-one{margin-top:14px}
 .mo-tank .mo-big{margin:20px 0 8px!important}
@@ -68,16 +69,17 @@
 .mo-share button:hover{background:var(--forest);color:#fff}
 </style>
 <h1>Aquarium Water Change Calculator</h1>
-<p class="mo-in">See how much water to change to bring your nitrate down to a target, or what a water change you have planned will do.</p>
+<p class="mo-in">See how much water to change to bring your nitrate, nitrite or ammonia down to a target, or what a water change you have planned will do.</p>
+<fieldset class="mo-units" aria-label="What to lower"><label><input type="radio" name="mo-wparam" value="nitrate" checked>Nitrate</label><label><input type="radio" name="mo-wparam" value="nitrite">Nitrite</label><label><input type="radio" name="mo-wparam" value="ammonia">Ammonia</label></fieldset>
 <fieldset class="mo-units" aria-label="Units"><label><input type="radio" name="mo-wunit" value="gal" checked>Gallons</label><label><input type="radio" name="mo-wunit" value="L">Liters</label></fieldset>
 <div class="mo-water">
 <div><label for="mo-wv">Water in the tank (<span class="mo-u">gal</span>)</label><input id="mo-wv" type="number" min="0" step="any" inputmode="decimal" value="45"></div>
-<div><label for="mo-wc">Current nitrate (ppm)</label><input id="mo-wc" type="number" min="0" step="any" inputmode="decimal" value="40"></div>
-<div><label for="mo-wr">Nitrate in source water, like tap or RO (ppm)</label><input id="mo-wr" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+<div><label for="mo-wc">Current <span class="mo-p">nitrate</span> (ppm)</label><input id="mo-wc" type="number" min="0" step="any" inputmode="decimal" value="40"></div>
+<div><label for="mo-wr"><span class="mo-p mo-cap">nitrate</span> in source water, like tap or RO (ppm)</label><input id="mo-wr" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
 </div>
 <div class="mo-tanks">
 <div class="mo-tank"><h3>Reach a target</h3>
-<div class="mo-one"><label for="mo-wt">Target nitrate (ppm)</label><input id="mo-wt" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
+<div class="mo-one"><label for="mo-wt">Target <span class="mo-p">nitrate</span> (ppm)</label><input id="mo-wt" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
 <div aria-live="polite"><p class="mo-big" id="mo-wa"></p><p id="mo-wm"></p>
 <dl class="mo-out" id="mo-wo"><div><dt>Water to remove</dt><dd id="mo-wg"></dd></div><div><dt>Five-gallon buckets</dt><dd id="mo-wb"></dd></div></dl></div></div>
 <div class="mo-tank two"><h3>Try a water change</h3>
@@ -86,11 +88,15 @@
 <dl class="mo-out" id="mo-wq"><div><dt>Water to remove</dt><dd id="mo-wh"></dd></div><div><dt>Five-gallon buckets</dt><dd id="mo-wi"></dd></div></dl></div></div>
 </div>
 <div class="mo-share"><button type="button">Copy a link to these numbers</button><span role="status"></span></div>
-<p class="mo-note">Your source water is what you refill the tank with, like tap or RO. Tap water can have nitrate in it, so test yours and enter it above. Leaving it at 0 assumes it has none. Use the actual amount of water in the tank, which is usually less than the size on the label. These numbers are for right after the change; nitrate will build back up as waste breaks down. ppm is the same as mg/L, and buckets are counted as a full 5 gallons.</p>
+<p class="mo-note">Your source water is what you refill the tank with, like tap or RO. <span id="mo-wtap"></span> Leaving it at 0 assumes it has none. Use the actual amount of water in the tank, which is usually less than the size on the label. These numbers are for right after the change. <span id="mo-wback"></span> ppm is the same as mg/L, and buckets are counted as a full 5 gallons.</p>
 <script>
 (function(){
 var root=document.getElementById('water-change-calculator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-var L=3.785411784,unit='gal';
+var L=3.785411784,unit='gal',par='nitrate';
+var kept={nitrate:['40','0','20'],nitrite:['1','0','0.25'],ammonia:['1','0','0.25']};
+var tap={nitrate:'Tap water can have nitrate in it, so test yours and enter it above.',nitrite:'Tap water rarely has much nitrite, but test yours and enter it above to be sure.',ammonia:'Tap water treated with chloramine can test positive for ammonia, so test yours and enter it above.'};
+var back={nitrate:'Nitrate will build back up as waste breaks down.',nitrite:'Nitrite should be 0 in a cycled tank, so treat your target as a step on the way there. It can climb again until the bacteria catch up, so keep testing.',ammonia:'Ammonia should be 0 in a cycled tank, so treat your target as a step on the way there. It can climb again until the bacteria catch up, so keep testing.'};
+function label(){root.querySelectorAll('.mo-p').forEach(function(e){e.textContent=par});el('tap').textContent=tap[par];el('back').textContent=back[par]}
 function el(i){return root.querySelector('#mo-w'+i)}
 function num(i){var v=parseFloat(el(i).value);return v>=0&&isFinite(v)?v:NaN}
 function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
@@ -98,34 +104,40 @@ function amount(g){return unit==='gal'?fmt(g,1)+' gal<small>'+fmt(g*L,1)+' L</sm
 function buckets(g){var b=g/5,n=Math.max(1,Math.ceil(b-.02));return n+(n===1?' bucket':' buckets')+(Math.abs(b-n)>.02?'<small>'+(b<.01?'less than 0.01':fmt(b,2))+' to be exact</small>':'')}
 function show(a,m,o,big,msg,g,ga,bu){el(a).textContent=big;el(m).textContent=msg;el(o).style.display=g>0?'':'none';if(g>0){el(ga).innerHTML=amount(g);el(bu).innerHTML=buckets(g)}}
 function calc(){
+ var dp=par==='nitrate'?1:2;
  var V=num('v')/(unit==='gal'?1:L),C=num('c'),R=num('r'),T=num('t'),X=num('x'),base=V>0&&!isNaN(C)&&!isNaN(R);
  var A=function(b,m,g){show('a','m','o',b,m,g,'g','b')},N=function(b,m,g){show('n','s','q',b,m,g,'h','i')};
- if(!base||isNaN(T))A('–','Fill in the tank, both nitrate readings and a target.',0);
- else if(T>=C)A('No change needed','Your nitrate is already at or below that target.',0);
- else if(R>=C)A('Won’t work','Your source water has as much nitrate as the tank or more, so a water change won’t lower it.',0);
- else if(T<R)A('Can’t get there','Your source water has '+fmt(R,1)+' ppm in it, so water changes can’t bring the tank below that.',0);
+ if(!base||isNaN(T))A('–','Fill in the tank, both '+par+' readings and a target.',0);
+ else if(T>=C)A('No change needed','Your '+par+' is already at or below that target.',0);
+ else if(R>=C)A('Won’t work','Your source water has as much '+par+' as the tank or more, so a water change won’t lower it.',0);
+ else if(T<R)A('Can’t get there','Your source water has '+fmt(R,2)+' ppm in it, so water changes can’t bring the tank below that.',0);
  else{var f=(C-T)/(C-R),h=1-Math.sqrt(1-f),m='Change this much to go from '+fmt(C,2)+' to '+fmt(T,2)+' ppm.';
   if(f>.999999)m='Only replacing all of the water would get you there. Try a slightly higher target.';
   else if(f>.5)m+=' That’s a big change. Two changes of about '+fmt(h*100,0)+'% each, one after the other, get you to the same place.';
   A(fmt(f*100,1)+'% water change',m,f*V)}
- if(!base||isNaN(X))N('–','Fill in the tank, both nitrate readings and a water change.',0);
+ if(!base||isNaN(X))N('–','Fill in the tank, both '+par+' readings and a water change.',0);
  else{var p=el('k').value==='p'?X/100:X/(unit==='gal'?1:L)/V;
   if(p>1+1e-9)N('Too much','That’s more water than the tank holds.',0);
-  else{var E=C-p*(C-R),d=C-E;N(fmt(E,1)+' ppm nitrate','Expected after a '+fmt(p*100,1)+'% change'+(Math.abs(d)<.05?', about the same as now.':', '+(d>0?'down ':'up ')+fmt(Math.abs(d),1)+' ppm.'),p*V)}}
+  else{var E=C-p*(C-R),d=C-E;N(fmt(E,dp)+' ppm '+par,'Expected after a '+fmt(p*100,1)+'% change'+(Math.abs(d)<.5/Math.pow(10,dp)?', about the same as now.':', '+(d>0?'down ':'up ')+fmt(Math.abs(d),dp)+' ppm.'),p*V)}}
 }
 root.addEventListener('input',calc);
 root.addEventListener('change',function(e){
+ if(e.target.name==='mo-wparam'&&e.target.value!==par){var ids=['c','r','t'];
+  kept[par]=ids.map(function(i){return el(i).value});par=e.target.value;
+  ids.forEach(function(i,n){el(i).value=kept[par][n]});label()}
  if(e.target.name==='mo-wunit'&&e.target.value!==unit){var k=e.target.value==='L'?L:1/L;unit=e.target.value;
   (el('k').value==='v'?['v','x']:['v']).forEach(function(i){var v=num(i);if(!isNaN(v))el(i).value=+(v*k).toFixed(1)});
   root.querySelector('.mo-u').textContent=unit;el('k').options[1].text=unit==='gal'?'Gallons':'Liters'}
  calc()});
-function state(){var o={u:unit,k:el('k').value};['v','c','r','t','x'].forEach(function(i){o[i]=el(i).value});return new URLSearchParams(o).toString()}
+function state(){var o={p:par,u:unit,k:el('k').value};['v','c','r','t','x'].forEach(function(i){o[i]=el(i).value});return new URLSearchParams(o).toString()}
 root.querySelector('.mo-share button').addEventListener('click',function(){
  var u=location.origin+location.pathname+'#'+state(),s=root.querySelector('.mo-share span');
  history.replaceState(null,'',u);
  var fail=function(){s.textContent='Copy the link from your address bar.'};
  if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){s.textContent='Link copied.'},fail);else fail()});
 var q=new URLSearchParams(location.hash.slice(1));
+if(q.get('p')==='nitrite'||q.get('p')==='ammonia'){par=q.get('p');root.querySelector('input[value='+par+']').checked=true;['c','r','t'].forEach(function(i,n){el(i).value=kept[par][n]})}
+label();
 if(q.get('u')==='L'){unit='L';root.querySelector('input[value=L]').checked=true;root.querySelector('.mo-u').textContent=unit;el('k').options[1].text='Liters'}
 if(q.get('k')==='v')el('k').value='v';
 ['v','c','r','t','x'].forEach(function(i){if(q.has(i)){var v=parseFloat(q.get(i));el(i).value=v>=0&&isFinite(v)?v:''}});
@@ -134,11 +146,12 @@ calc();
 </script>
 </div>
 <div class="guide">
-<h2>How to calculate a water change for nitrate</h2>
+<h2>How to calculate a water change for nitrate, nitrite or ammonia</h2>
 <p>A water change dilutes nitrate. If your source water (the tap or RO water you refill with) has none, a 25% change removes 25% of it. If your source water has nitrate too, the drop is smaller.</p>
 <p><strong>Percent to change</strong> = (current − target) ÷ (current − source water) × 100</p>
 <p>For example, going from 40 ppm to 20 ppm with tap water at 5 ppm: (40 − 20) ÷ (40 − 5) = 57%. In a tank holding 45 gallons of water, that is about 25.7 gallons.</p>
-<p><strong>Nitrate after a change</strong> = current − percent changed × (current − source water)</p>
+<p>Nitrite and ammonia dilute the same way, so the same formula works for them. Just keep all three numbers for the same one, such as ammonia in the tank, in your source water and as the target.</p>
+<p><strong>Level after a change</strong> = current − percent changed × (current − source water)</p>
 <h2>Nitrate after a water change</h2>
 <p>What is left right after one change, when your source water has no nitrate.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Nitrate after a water change"><table>
@@ -150,15 +163,20 @@ calc();
 <tr><th scope="row">80 ppm</th><td>72 ppm</td><td>60 ppm</td><td>40 ppm</td><td>20 ppm</td></tr>
 <tr><th scope="row">160 ppm</th><td>144 ppm</td><td>120 ppm</td><td>80 ppm</td><td>40 ppm</td></tr>
 </tbody></table></div>
+<h2>Water changes for ammonia and nitrite</h2>
+<p>In a cycled tank, ammonia and nitrite should both test at 0. A reading above that usually means the tank isn’t fully cycled, or that something threw it off, like overfeeding, a dead fish or a filter problem. The <a href="https://ask.ifas.ufl.edu/publication/FA031">University of Florida’s guide to ammonia in fish tanks</a> says a 25% to 50% water change helps remove some of it.</p>
+<p>A water change lowers the number but doesn’t fix the cause, so test again the next day and repeat if you need to. Ammonia is also more toxic at a higher pH and temperature, so the same reading can be worse in one tank than another.</p>
 <h2>Common questions</h2>
 <h3>Do two 25% water changes equal one 50% change?</h3>
 <p>No. The second change also removes some of the fresh water you just added. Two 25% changes, one after the other, lower nitrate by about 44%.</p>
 <h3>Why won’t my nitrate go below a certain number?</h3>
 <p>Water changes can’t bring a tank below the nitrate in your source water. If your tap tests at 10 ppm, 10 ppm is the lowest that changes with that water can reach.</p>
+<h3>Why does my tap water test positive for ammonia?</h3>
+<p>Some water suppliers disinfect with chloramine, which is chlorine joined to ammonia. Water conditioner breaks up the chloramine and leaves the ammonia behind. Some conditioners bind that ammonia, and certain test kits can still show it or read too high, so check what your conditioner and test kit say.</p>
 <h3>How do I find how much water is in my tank?</h3>
 <p>Multiply the inside length × width × water depth in inches, then divide by 231 for US gallons. Substrate and hardscape take up space, so the real amount is a bit lower.</p>
-<h3>My test reads nitrate as nitrogen. Does that matter?</h3>
-<p>The percentage comes out the same as long as every number you enter uses the same scale. To convert nitrate-nitrogen (NO₃-N) to nitrate (NO₃), multiply by 4.43.</p>
+<h3>My test reads nitrate or nitrite as nitrogen. Does that matter?</h3>
+<p>The percentage comes out the same as long as every number you enter uses the same scale. To convert nitrate-nitrogen (NO₃-N) to nitrate (NO₃), multiply by 4.43. To convert nitrite-nitrogen (NO₂-N) to nitrite (NO₂), multiply by 3.28.</p>
 </div>
 <div class="hub more"><h2>More calculators</h2>
 <ul class="list">
