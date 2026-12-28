@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aquarium Footprint Calculator | MattyO’s Ecos</title>
+<meta name="description" content="Free aquarium footprint calculator. Enter the dimensions of two fish tanks to compare their footprint, capacity and swimming length.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://tools.mattyosecos.com/footprint-calculator/">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Aquarium Footprint Calculator | MattyO’s Ecos">
+<meta property="og:description" content="Free aquarium footprint calculator. Enter the dimensions of two fish tanks to compare their footprint, capacity and swimming length.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<a class="name" href="https://www.mattyosecos.com/"><img src="/logo.svg" alt="" width="46" height="64">MattyO’s Ecos</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="https://www.mattyosecos.com/">Home</a><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/portfolio">Portfolio</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="/" aria-current="page">Tools &amp; Calculators</a><a href="https://www.mattyosecos.com/contact-me">Contact Me</a></nav>
+</header>
+<main>
+<p class="back"><a href="/">All tools &amp; calculators</a></p>
+<div class="mo-calc" id="footprint-calculator">
+<style>
+.mo-calc{--ink:#1C211D;--sage:#A3BF9E;--forest:#2F5D3A;--magenta:#B23A6B;--paper:#F6F4EC;--line:#8b9184;color:var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.5;max-width:1072px;margin:0 auto;text-align:left;scroll-margin-top:40px}
+.mo-calc *{box-sizing:border-box}
+.mo-calc h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:0;margin:0;color:var(--ink)}
+.mo-calc p{margin:0;font-size:16px}
+.mo-calc h1{margin:0 0 16px}
+.mo-calc h2{margin:0 0 12px}
+.mo-calc .mo-top{font-size:18px;margin:0 0 56px}
+.mo-calc .mo-in{font-size:18px;margin:0 0 24px;max-width:720px}
+.mo-calc fieldset{border:0;margin:0;padding:0;min-width:0}
+.mo-units{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px!important}
+.mo-units label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.mo-units input{accent-color:var(--forest);width:18px;height:18px;margin:0}
+.mo-tanks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mo-tank{background:var(--paper);border-top:5px solid var(--forest);border-radius:6px;padding:22px}
+.mo-tank.two{border-top-color:var(--magenta)}
+.mo-tank label{display:block;font-size:14px;margin:0 0 4px}
+.mo-tank select,.mo-tank input{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
+.mo-calc select:focus-visible,.mo-calc input:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.mo-pre{margin:14px 0}
+.mo-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mo-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0!important}
+.mo-out dt{font-size:14px;margin:0}
+.mo-out dd{margin:0;font-weight:600;font-size:19px;line-height:1.3}
+.mo-out small{display:block;font-weight:400;font-size:14px}
+.mo-result{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
+.mo-big{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:40px!important;line-height:1.1;margin:0 0 12px!important}
+.mo-calc .mo-more{margin-top:8px}
+.mo-draw svg{display:block;width:100%;height:auto;max-height:300px}
+.mo-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px!important;margin-top:8px!important}
+.mo-key i{display:inline-block;width:16px;height:12px;margin-right:6px;border:2px solid var(--forest);background:rgba(47,93,58,.25)}
+.mo-key i.two{border:2px dashed var(--magenta);background:rgba(178,58,107,.15)}
+.mo-calc .mo-note{font-size:14px;margin-top:24px}
+@media(max-width:700px){.mo-tanks,.mo-result{grid-template-columns:1fr}.mo-tank{padding:18px}.mo-big{font-size:32px!important}}
+</style>
+<h1>Aquarium Footprint Calculator</h1>
+<p class="mo-in">Enter the dimensions of two tanks to compare their footprint and capacity.</p>
+<fieldset class="mo-units" aria-label="Units"><label><input type="radio" name="mo-unit" value="in" checked>Inches and gallons</label><label><input type="radio" name="mo-unit" value="cm">Centimeters and liters</label></fieldset>
+<div class="mo-tanks"></div>
+<div class="mo-result"><div aria-live="polite"><p class="mo-big"></p><p class="mo-sum"></p><p class="mo-more mo-vol"></p><p class="mo-more mo-len"></p></div>
+<div class="mo-draw"><svg role="img" aria-label="The two footprints drawn to scale, seen from above"></svg><p class="mo-key"><span><i></i><span class="mo-n0">Tank 1</span></span><span><i class="two"></i><span class="mo-n1">Tank 2</span></span><span>Seen from above, to scale</span></p></div></div>
+<p class="mo-note">Capacity is length × width × height, filled to the brim. If you measure the outside of the glass, the real water volume will be lower once you account for the glass, substrate, hardscape and the gap at the top. The size a tank is sold as is usually rounded, so it may not match exactly.</p>
+<script>
+(function(){
+var root=document.getElementById('footprint-calculator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+var N=['Length','Width','Height'],unit='in',tanks=[[0,0,0],[0,0,0]],sizes=[0,0];
+var $=function(s,e){return(e||root).querySelector(s)};
+function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
+var box=$('.mo-tanks');
+box.innerHTML=[0,1].map(function(t){var n=t+1;return '<div class="mo-tank'+(t?' two':'')+'"><h3>Tank '+n+'</h3><div class="mo-pre"><label for="mo-s'+t+'">Tank size (<span class="mo-g"></span>, optional)</label><input id="mo-s'+t+'" type="number" min="0" step="any" inputmode="decimal" aria-label="Tank '+n+' size, optional"></div><div class="mo-dims">'+N.map(function(x,i){return '<div><label for="mo-'+t+i+'">'+x+' (<span class="mo-u"></span>)</label><input id="mo-'+t+i+'" type="number" min="0" step="any" inputmode="decimal" aria-label="Tank '+n+' '+x.toLowerCase()+'"></div>'}).join('')+'</div><dl class="mo-out"><div><dt>Footprint</dt><dd id="mo-f'+t+'"></dd></div><div><dt>Capacity</dt><dd id="mo-v'+t+'"></dd></div></dl></div>'}).join('');
+function fill(t){for(var i=0;i<3;i++){var v=tanks[t][i];$('#mo-'+t+i).value=v>0?+(unit==='in'?v:v*2.54).toFixed(unit==='in'?2:1):''}$('#mo-s'+t).value=sizes[t]>0?+(unit==='in'?sizes[t]:sizes[t]*3.785411784).toFixed(unit==='in'?2:1):''}
+function pct(a,b){var p=Math.abs(b/a-1)*100;return p<.05?'':(p<.1?'0.1':fmt(p,p<100?1:0))+'%'}
+function calc(){
+ var F=[],V=[],ok=true,cm=unit==='cm';
+ tanks.forEach(function(d,t){
+  F[t]=d[0]*d[1];V[t]=F[t]*d[2]/231;var good=d.every(function(x){return x>0&&isFinite(x)});if(!good)ok=false;
+  var gal=fmt(V[t],1)+' gal',l=fmt(V[t]*3.785411784,1)+' L',si=fmt(F[t],1)+' sq in',sf=fmt(F[t]/144,2)+' sq ft',sc=fmt(F[t]*6.4516,0)+' sq cm',sm=fmt(F[t]*.00064516,3)+' sq m';
+  $('#mo-f'+t).innerHTML=good?(cm?sc+'<small>'+sm+'</small>':si+'<small>'+sf+'</small>'):'–';
+  $('#mo-v'+t).innerHTML=good?(cm?l+'<small>'+gal+'</small>':gal+'<small>'+l+'</small>'):'–';
+ });
+ $('.mo-draw').style.display=ok?'':'none';
+ var name=function(t){return 'Tank '+(t+1)+(sizes[t]>0?' ('+(cm?fmt(sizes[t]*3.785411784,1)+' L':fmt(sizes[t],1)+' gal')+')':'')};
+ $('.mo-n0').textContent=name(0);$('.mo-n1').textContent=name(1);
+ var big=$('.mo-big'),sum=$('.mo-sum'),vol=$('.mo-vol'),len=$('.mo-len');
+ if(!ok){big.textContent='Enter both tanks';sum.textContent='Fill in length, width and height for each tank to compare them.';vol.textContent=len.textContent='';return}
+ var p=pct(F[0],F[1]),up=F[1]>F[0],k=cm?6.4516:1,u=cm?' sq cm':' sq in';
+ big.textContent=p?p+(up?' increase':' decrease')+' in footprint':'Same footprint';
+ sum.textContent=p?'Going from '+name(0)+' to '+name(1)+' '+(up?'adds ':'removes ')+fmt(Math.abs(F[1]-F[0])*k,cm?0:1)+u+' of bottom area.':'Both tanks have the same bottom area.';
+ var q=pct(V[0],V[1]);vol.textContent=q?'Capacity: '+q+(V[1]>V[0]?' increase.':' decrease.'):'Capacity: no change.';
+ var dl=tanks[1][0]-tanks[0][0],a=fmt(Math.abs(dl)*(cm?2.54:1),1);len.textContent='Swimming length: '+(a==='0'?'no change.':a+(cm?' cm':' in')+(dl>0?' longer.':' shorter.'));
+ var W=Math.max(tanks[0][0],tanks[1][0]),H=Math.max(tanks[0][1],tanks[1][1]),s=W*.012;
+ var r=function(d,c,o,x){return '<rect x="0" y="0" width="'+d[0]+'" height="'+d[1]+'" fill="'+c+'" fill-opacity="'+o+'" stroke="'+c+'" stroke-width="'+s+'"'+x+'/>'};
+ var g=$('.mo-draw svg');g.setAttribute('viewBox',[-s,-s,W+2*s,H+2*s].join(' '));
+ g.innerHTML=r(tanks[0],'#2F5D3A',.25,'')+r(tanks[1],'#B23A6B',.15,' stroke-dasharray="'+s*3+' '+s*2+'"');
+}
+function units(){root.querySelectorAll('.mo-u').forEach(function(e){e.textContent=unit});root.querySelectorAll('.mo-g').forEach(function(e){e.textContent=unit==='in'?'gal':'L'});fill(0);fill(1);calc()}
+root.addEventListener('input',function(e){var v=parseFloat(e.target.value),z=/^mo-s([01])$/.exec(e.target.id);if(z){sizes[z[1]]=v>0?(unit==='in'?v:v/3.785411784):0;calc();return}var m=/^mo-([01])([012])$/.exec(e.target.id);if(!m)return;tanks[m[1]][m[2]]=v>0?(unit==='in'?v:v/2.54):0;calc()});
+root.addEventListener('change',function(e){if(e.target.name==='mo-unit'){unit=e.target.value;units()}});
+units();
+})();
+</script>
+</div>
+</main>
+<footer>
+<a class="name" href="https://www.mattyosecos.com/">MattyO’s Ecos</a>
+<p>See my setups, blog posts, and plants and snails for sale at <a href="https://www.mattyosecos.com/">mattyosecos.com</a>.</p>
+<div><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="https://www.mattyosecos.com/contact-me">Contact</a><a href="https://www.instagram.com/mattyos_ecos/">Instagram</a></div>
+</footer>
+<script>
+var b=document.getElementById('menu'),n=document.getElementById('nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+</script>
+</body>
+</html>

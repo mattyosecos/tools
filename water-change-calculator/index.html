@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Water Change Calculator | MattyO’s Ecos</title>
+<meta name="description" content="Free aquarium water change calculator. Work out how much water to change to reach a target nitrate level, in gallons and five-gallon buckets.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://tools.mattyosecos.com/water-change-calculator/">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Water Change Calculator | MattyO’s Ecos">
+<meta property="og:description" content="Free aquarium water change calculator. Work out how much water to change to reach a target nitrate level, in gallons and five-gallon buckets.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<a class="name" href="https://www.mattyosecos.com/"><img src="/logo.svg" alt="" width="46" height="64">MattyO’s Ecos</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="https://www.mattyosecos.com/">Home</a><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/portfolio">Portfolio</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="/" aria-current="page">Tools &amp; Calculators</a><a href="https://www.mattyosecos.com/contact-me">Contact Me</a></nav>
+</header>
+<main>
+<p class="back"><a href="/">All tools &amp; calculators</a></p>
+<div class="mo-calc" id="water-change-calculator">
+<style>
+.mo-calc{--ink:#1C211D;--sage:#A3BF9E;--forest:#2F5D3A;--magenta:#B23A6B;--paper:#F6F4EC;--line:#8b9184;color:var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.5;max-width:1072px;margin:0 auto;text-align:left;scroll-margin-top:40px}
+.mo-calc *{box-sizing:border-box}
+.mo-calc h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:0;margin:0;color:var(--ink)}
+.mo-calc p{margin:0;font-size:16px}
+.mo-calc h1{margin:0 0 16px}
+.mo-calc h2{margin:0 0 12px}
+.mo-calc .mo-top{font-size:18px;margin:0 0 56px}
+.mo-calc .mo-in{font-size:18px;margin:0 0 24px;max-width:720px}
+.mo-calc fieldset{border:0;margin:0;padding:0;min-width:0}
+.mo-units{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px!important}
+.mo-units label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.mo-units input{accent-color:var(--forest);width:18px;height:18px;margin:0}
+.mo-tanks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mo-tank{background:var(--paper);border-top:5px solid var(--forest);border-radius:6px;padding:22px}
+.mo-tank.two{border-top-color:var(--magenta)}
+.mo-tank label{display:block;font-size:14px;margin:0 0 4px}
+.mo-tank select,.mo-tank input{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
+.mo-calc select:focus-visible,.mo-calc input:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.mo-pre{margin:14px 0}
+.mo-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mo-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0!important}
+.mo-out dt{font-size:14px;margin:0}
+.mo-out dd{margin:0;font-weight:600;font-size:19px;line-height:1.3}
+.mo-out small{display:block;font-weight:400;font-size:14px}
+.mo-result{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
+.mo-big{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:40px!important;line-height:1.1;margin:0 0 12px!important}
+.mo-calc .mo-more{margin-top:8px}
+.mo-calc .mo-note{font-size:14px;margin-top:24px}
+@media(max-width:700px){.mo-tanks,.mo-result{grid-template-columns:1fr}.mo-tank{padding:18px}.mo-big{font-size:32px!important}}
+.mo-water{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.mo-water label{display:block;font-size:14px;margin:0 0 4px}
+.mo-water input,.mo-how select{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
+.mo-how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mo-calc .mo-one{margin-top:14px}
+.mo-tank .mo-big{margin:20px 0 8px!important}
+@media(max-width:700px){.mo-water{grid-template-columns:1fr;gap:12px}}
+</style>
+<h1>Water Change Calculator</h1>
+<p class="mo-in">See how much water to change to bring your nitrate down to a target, or what a water change you have planned will do.</p>
+<fieldset class="mo-units" aria-label="Units"><label><input type="radio" name="mo-wunit" value="gal" checked>Gallons</label><label><input type="radio" name="mo-wunit" value="L">Liters</label></fieldset>
+<div class="mo-water">
+<div><label for="mo-wv">Water in the tank (<span class="mo-u">gal</span>)</label><input id="mo-wv" type="number" min="0" step="any" inputmode="decimal" value="45"></div>
+<div><label for="mo-wc">Current nitrate (ppm)</label><input id="mo-wc" type="number" min="0" step="any" inputmode="decimal" value="40"></div>
+<div><label for="mo-wr">Nitrate in the new water (ppm)</label><input id="mo-wr" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+</div>
+<div class="mo-tanks">
+<div class="mo-tank"><h3>Reach a target</h3>
+<div class="mo-one"><label for="mo-wt">Target nitrate (ppm)</label><input id="mo-wt" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
+<div aria-live="polite"><p class="mo-big" id="mo-wa"></p><p id="mo-wm"></p>
+<dl class="mo-out" id="mo-wo"><div><dt>Water to remove</dt><dd id="mo-wg"></dd></div><div><dt>Five-gallon buckets</dt><dd id="mo-wb"></dd></div></dl></div></div>
+<div class="mo-tank two"><h3>Try a water change</h3>
+<div class="mo-how"><div><label for="mo-wx">Water changed</label><input id="mo-wx" type="number" min="0" step="any" inputmode="decimal" value="25"></div><div><label for="mo-wk">Measured in</label><select id="mo-wk"><option value="p">Percent</option><option value="v">Gallons</option></select></div></div>
+<div aria-live="polite"><p class="mo-big" id="mo-wn"></p><p id="mo-ws"></p>
+<dl class="mo-out" id="mo-wq"><div><dt>Water to remove</dt><dd id="mo-wh"></dd></div><div><dt>Five-gallon buckets</dt><dd id="mo-wi"></dd></div></dl></div></div>
+</div>
+<p class="mo-note">Tap water can have nitrate in it, so test yours and enter it above. Leaving it at 0 assumes the new water has none. Use the actual amount of water in the tank, which is usually less than the size on the label. These numbers are for right after the change; nitrate will build back up as waste breaks down. ppm is the same as mg/L, and buckets are counted as a full 5 gallons.</p>
+<script>
+(function(){
+var root=document.getElementById('water-change-calculator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+var L=3.785411784,unit='gal';
+function el(i){return root.querySelector('#mo-w'+i)}
+function num(i){var v=parseFloat(el(i).value);return v>=0&&isFinite(v)?v:NaN}
+function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
+function amount(g){return unit==='gal'?fmt(g,1)+' gal<small>'+fmt(g*L,1)+' L</small>':fmt(g*L,1)+' L<small>'+fmt(g,1)+' gal</small>'}
+function buckets(g){var b=g/5,n=Math.max(1,Math.ceil(b-.02));return n+(n===1?' bucket':' buckets')+(Math.abs(b-n)>.02?'<small>'+(b<.01?'less than 0.01':fmt(b,2))+' to be exact</small>':'')}
+function show(a,m,o,big,msg,g,ga,bu){el(a).textContent=big;el(m).textContent=msg;el(o).style.display=g>0?'':'none';if(g>0){el(ga).innerHTML=amount(g);el(bu).innerHTML=buckets(g)}}
+function calc(){
+ var V=num('v')/(unit==='gal'?1:L),C=num('c'),R=num('r'),T=num('t'),X=num('x'),base=V>0&&!isNaN(C)&&!isNaN(R);
+ var A=function(b,m,g){show('a','m','o',b,m,g,'g','b')},N=function(b,m,g){show('n','s','q',b,m,g,'h','i')};
+ if(!base||isNaN(T))A('–','Fill in the tank, both nitrate readings and a target.',0);
+ else if(T>=C)A('No change needed','Your nitrate is already at or below that target.',0);
+ else if(R>=C)A('Won’t work','The new water has as much nitrate as the tank or more, so a water change won’t lower it.',0);
+ else if(T<R)A('Can’t get there','The new water has '+fmt(R,1)+' ppm in it, so water changes can’t bring the tank below that.',0);
+ else{var f=(C-T)/(C-R),h=1-Math.sqrt(1-f),m='Change this much to go from '+fmt(C,2)+' to '+fmt(T,2)+' ppm.';
+  if(f>.999999)m='Only replacing all of the water would get you there. Try a slightly higher target.';
+  else if(f>.5)m+=' That’s a big change. Two changes of about '+fmt(h*100,0)+'% each, one after the other, get you to the same place.';
+  A(fmt(f*100,1)+'% water change',m,f*V)}
+ if(!base||isNaN(X))N('–','Fill in the tank, both nitrate readings and a water change.',0);
+ else{var p=el('k').value==='p'?X/100:X/(unit==='gal'?1:L)/V;
+  if(p>1+1e-9)N('Too much','That’s more water than the tank holds.',0);
+  else{var E=C-p*(C-R),d=C-E;N(fmt(E,1)+' ppm nitrate','Expected after a '+fmt(p*100,1)+'% change'+(Math.abs(d)<.05?', about the same as now.':', '+(d>0?'down ':'up ')+fmt(Math.abs(d),1)+' ppm.'),p*V)}}
+}
+root.addEventListener('input',calc);
+root.addEventListener('change',function(e){
+ if(e.target.name==='mo-wunit'&&e.target.value!==unit){var k=e.target.value==='L'?L:1/L;unit=e.target.value;
+  (el('k').value==='v'?['v','x']:['v']).forEach(function(i){var v=num(i);if(!isNaN(v))el(i).value=+(v*k).toFixed(1)});
+  root.querySelector('.mo-u').textContent=unit;el('k').options[1].text=unit==='gal'?'Gallons':'Liters'}
+ calc()});
+calc();
+})();
+</script>
+</div>
+</main>
+<footer>
+<a class="name" href="https://www.mattyosecos.com/">MattyO’s Ecos</a>
+<p>See my setups, blog posts, and plants and snails for sale at <a href="https://www.mattyosecos.com/">mattyosecos.com</a>.</p>
+<div><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="https://www.mattyosecos.com/contact-me">Contact</a><a href="https://www.instagram.com/mattyos_ecos/">Instagram</a></div>
+</footer>
+<script>
+var b=document.getElementById('menu'),n=document.getElementById('nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+</script>
+</body>
+</html>

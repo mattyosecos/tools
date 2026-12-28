@@ -2,232 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Aquarium Calculators: Tank Footprint &amp; Water Changes | MattyO’s Ecos</title>
-<meta name="description" content="Free aquarium calculators. Compare the footprint and capacity of two fish tanks, and work out how much water to change to lower your nitrate.">
+<title>Tools &amp; Calculators | MattyO’s Ecos</title>
+<meta name="description" content="Free calculators for planning and maintaining aquariums: compare tank footprints, and work out water changes from your nitrate.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://tools.mattyosecos.com/">
-<link rel="icon" href="favicon.png">
-<meta property="og:title" content="Aquarium Calculators: Tank Footprint &amp; Water Changes | MattyO’s Ecos">
-<meta property="og:description" content="Free aquarium calculators. Compare the footprint and capacity of two fish tanks, and work out how much water to change to lower your nitrate.">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Tools &amp; Calculators | MattyO’s Ecos">
+<meta property="og:description" content="Free calculators for planning and maintaining aquariums: compare tank footprints, and work out water changes from your nitrate.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
-<style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:#EAE6DA;color:#1C211D;font:16px/1.5 Inter,sans-serif}
-h1,h2,.name{font-family:"Space Grotesk",sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.04em}
-h1{font-size:clamp(40px,5vw,84px)}
-h2{font-size:clamp(30px,3.4vw,52px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4vw;position:relative}
-.name{display:flex;align-items:center;gap:14px;font-size:clamp(26px,2.05vw,39px);color:inherit;text-decoration:none;white-space:nowrap}
-.name img{height:64px;width:auto}
-nav{display:flex;gap:4px 2vw;font-size:clamp(16px,1.08vw,20px)}
-nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
-nav a:hover,nav a[aria-current]{border-color:currentColor}
-#menu{display:none}
-main{padding:56px 20px 96px}
-#water-change-calculator{margin-top:96px!important}
-footer{background:#2F5D3A;color:#fff;text-align:center;padding:36px 20px 40px}
-footer .name{justify-content:center;font-size:clamp(32px,2.8vw,52px)}
-footer p{font-size:18px;margin:18px 0 32px}
-footer p a{color:#fff}
-footer div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:18px}
-footer div a{color:#A3BF9E}
-:focus-visible{outline:3px solid #B23A6B;outline-offset:3px}
-@media(max-width:1000px){
-.name img{height:52px}
-#menu{display:block;background:none;border:0;padding:10px;color:inherit;font:16px Inter,sans-serif;cursor:pointer}
-nav{display:none;position:absolute;z-index:2;left:0;right:0;top:100%;flex-direction:column;background:#EAE6DA;padding:8px 24px 28px;font-size:22px;border-bottom:1px solid #1C211D}
-nav.open{display:flex}nav a{align-self:flex-start;padding:9px 0}
-main{padding-top:28px}}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header>
-<a class="name" href="https://www.mattyosecos.com/"><img src="logo.svg" alt="" width="46" height="64">MattyO’s Ecos</a>
+<a class="name" href="https://www.mattyosecos.com/"><img src="/logo.svg" alt="" width="46" height="64">MattyO’s Ecos</a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav"><a href="https://www.mattyosecos.com/">Home</a><a href="https://www.mattyosecos.com/about">About</a><a href="https://www.mattyosecos.com/portfolio">Portfolio</a><a href="https://www.mattyosecos.com/store">Store</a><a href="https://www.mattyosecos.com/blog">Blog</a><a href="/" aria-current="page">Tools &amp; Calculators</a><a href="https://www.mattyosecos.com/contact-me">Contact Me</a></nav>
 </header>
 <main>
-<div class="mo-calc" id="footprint-calculator">
-<style>
-.mo-calc{--ink:#1C211D;--sage:#A3BF9E;--forest:#2F5D3A;--magenta:#B23A6B;--paper:#F6F4EC;--line:#8b9184;color:var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.5;max-width:1072px;margin:0 auto;text-align:left;scroll-margin-top:40px}
-.mo-calc *{box-sizing:border-box}
-.mo-calc h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:0;margin:0;color:var(--ink)}
-.mo-calc p{margin:0;font-size:16px}
-.mo-calc h1{margin:0 0 16px}
-.mo-calc h2{margin:0 0 12px}
-.mo-calc .mo-top{font-size:18px;margin:0 0 56px}
-.mo-calc .mo-in{font-size:18px;margin:0 0 24px;max-width:720px}
-.mo-calc fieldset{border:0;margin:0;padding:0;min-width:0}
-.mo-units{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px!important}
-.mo-units label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
-.mo-units input{accent-color:var(--forest);width:18px;height:18px;margin:0}
-.mo-tanks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.mo-tank{background:var(--paper);border-top:5px solid var(--forest);border-radius:6px;padding:22px}
-.mo-tank.two{border-top-color:var(--magenta)}
-.mo-tank label{display:block;font-size:14px;margin:0 0 4px}
-.mo-tank select,.mo-tank input{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
-.mo-calc select:focus-visible,.mo-calc input:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
-.mo-pre{margin:14px 0}
-.mo-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mo-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0!important}
-.mo-out dt{font-size:14px;margin:0}
-.mo-out dd{margin:0;font-weight:600;font-size:19px;line-height:1.3}
-.mo-out small{display:block;font-weight:400;font-size:14px}
-.mo-result{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
-.mo-big{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:40px!important;line-height:1.1;margin:0 0 12px!important}
-.mo-calc .mo-more{margin-top:8px}
-.mo-draw svg{display:block;width:100%;height:auto;max-height:300px}
-.mo-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px!important;margin-top:8px!important}
-.mo-key i{display:inline-block;width:16px;height:12px;margin-right:6px;border:2px solid var(--forest);background:rgba(47,93,58,.25)}
-.mo-key i.two{border:2px dashed var(--magenta);background:rgba(178,58,107,.15)}
-.mo-calc .mo-note{font-size:14px;margin-top:24px}
-@media(max-width:700px){.mo-tanks,.mo-result{grid-template-columns:1fr}.mo-tank{padding:18px}.mo-big{font-size:32px!important}}
-</style>
-<h1>Tools &amp; Calculators</h1>
-<p class="mo-top">A few calculators for planning and maintaining aquariums. I’ll be adding more over time.</p>
-<h2>Aquarium Footprint Calculator</h2>
-<p class="mo-in">Enter the dimensions of two tanks to compare their footprint and capacity.</p>
-<fieldset class="mo-units" aria-label="Units"><label><input type="radio" name="mo-unit" value="in" checked>Inches and gallons</label><label><input type="radio" name="mo-unit" value="cm">Centimeters and liters</label></fieldset>
-<div class="mo-tanks"></div>
-<div class="mo-result"><div aria-live="polite"><p class="mo-big"></p><p class="mo-sum"></p><p class="mo-more mo-vol"></p><p class="mo-more mo-len"></p></div>
-<div class="mo-draw"><svg role="img" aria-label="The two footprints drawn to scale, seen from above"></svg><p class="mo-key"><span><i></i><span class="mo-n0">Tank 1</span></span><span><i class="two"></i><span class="mo-n1">Tank 2</span></span><span>Seen from above, to scale</span></p></div></div>
-<p class="mo-note">Capacity is length × width × height, filled to the brim. If you measure the outside of the glass, the real water volume will be lower once you account for the glass, substrate, hardscape and the gap at the top. The size a tank is sold as is usually rounded, so it may not match exactly.</p>
-<script>
-(function(){
-var root=document.getElementById('footprint-calculator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-var N=['Length','Width','Height'],unit='in',tanks=[[0,0,0],[0,0,0]],sizes=[0,0];
-var $=function(s,e){return(e||root).querySelector(s)};
-function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
-var box=$('.mo-tanks');
-box.innerHTML=[0,1].map(function(t){var n=t+1;return '<div class="mo-tank'+(t?' two':'')+'"><h3>Tank '+n+'</h3><div class="mo-pre"><label for="mo-s'+t+'">Tank size (<span class="mo-g"></span>, optional)</label><input id="mo-s'+t+'" type="number" min="0" step="any" inputmode="decimal" aria-label="Tank '+n+' size, optional"></div><div class="mo-dims">'+N.map(function(x,i){return '<div><label for="mo-'+t+i+'">'+x+' (<span class="mo-u"></span>)</label><input id="mo-'+t+i+'" type="number" min="0" step="any" inputmode="decimal" aria-label="Tank '+n+' '+x.toLowerCase()+'"></div>'}).join('')+'</div><dl class="mo-out"><div><dt>Footprint</dt><dd id="mo-f'+t+'"></dd></div><div><dt>Capacity</dt><dd id="mo-v'+t+'"></dd></div></dl></div>'}).join('');
-function fill(t){for(var i=0;i<3;i++){var v=tanks[t][i];$('#mo-'+t+i).value=v>0?+(unit==='in'?v:v*2.54).toFixed(unit==='in'?2:1):''}$('#mo-s'+t).value=sizes[t]>0?+(unit==='in'?sizes[t]:sizes[t]*3.785411784).toFixed(unit==='in'?2:1):''}
-function pct(a,b){var p=Math.abs(b/a-1)*100;return p<.05?'':(p<.1?'0.1':fmt(p,p<100?1:0))+'%'}
-function calc(){
- var F=[],V=[],ok=true,cm=unit==='cm';
- tanks.forEach(function(d,t){
-  F[t]=d[0]*d[1];V[t]=F[t]*d[2]/231;var good=d.every(function(x){return x>0&&isFinite(x)});if(!good)ok=false;
-  var gal=fmt(V[t],1)+' gal',l=fmt(V[t]*3.785411784,1)+' L',si=fmt(F[t],1)+' sq in',sf=fmt(F[t]/144,2)+' sq ft',sc=fmt(F[t]*6.4516,0)+' sq cm',sm=fmt(F[t]*.00064516,3)+' sq m';
-  $('#mo-f'+t).innerHTML=good?(cm?sc+'<small>'+sm+'</small>':si+'<small>'+sf+'</small>'):'–';
-  $('#mo-v'+t).innerHTML=good?(cm?l+'<small>'+gal+'</small>':gal+'<small>'+l+'</small>'):'–';
- });
- $('.mo-draw').style.display=ok?'':'none';
- var name=function(t){return 'Tank '+(t+1)+(sizes[t]>0?' ('+(cm?fmt(sizes[t]*3.785411784,1)+' L':fmt(sizes[t],1)+' gal')+')':'')};
- $('.mo-n0').textContent=name(0);$('.mo-n1').textContent=name(1);
- var big=$('.mo-big'),sum=$('.mo-sum'),vol=$('.mo-vol'),len=$('.mo-len');
- if(!ok){big.textContent='Enter both tanks';sum.textContent='Fill in length, width and height for each tank to compare them.';vol.textContent=len.textContent='';return}
- var p=pct(F[0],F[1]),up=F[1]>F[0],k=cm?6.4516:1,u=cm?' sq cm':' sq in';
- big.textContent=p?p+(up?' increase':' decrease')+' in footprint':'Same footprint';
- sum.textContent=p?'Going from '+name(0)+' to '+name(1)+' '+(up?'adds ':'removes ')+fmt(Math.abs(F[1]-F[0])*k,cm?0:1)+u+' of bottom area.':'Both tanks have the same bottom area.';
- var q=pct(V[0],V[1]);vol.textContent=q?'Capacity: '+q+(V[1]>V[0]?' increase.':' decrease.'):'Capacity: no change.';
- var dl=tanks[1][0]-tanks[0][0],a=fmt(Math.abs(dl)*(cm?2.54:1),1);len.textContent='Swimming length: '+(a==='0'?'no change.':a+(cm?' cm':' in')+(dl>0?' longer.':' shorter.'));
- var W=Math.max(tanks[0][0],tanks[1][0]),H=Math.max(tanks[0][1],tanks[1][1]),s=W*.012;
- var r=function(d,c,o,x){return '<rect x="0" y="0" width="'+d[0]+'" height="'+d[1]+'" fill="'+c+'" fill-opacity="'+o+'" stroke="'+c+'" stroke-width="'+s+'"'+x+'/>'};
- var g=$('.mo-draw svg');g.setAttribute('viewBox',[-s,-s,W+2*s,H+2*s].join(' '));
- g.innerHTML=r(tanks[0],'#2F5D3A',.25,'')+r(tanks[1],'#B23A6B',.15,' stroke-dasharray="'+s*3+' '+s*2+'"');
-}
-function units(){root.querySelectorAll('.mo-u').forEach(function(e){e.textContent=unit});root.querySelectorAll('.mo-g').forEach(function(e){e.textContent=unit==='in'?'gal':'L'});fill(0);fill(1);calc()}
-root.addEventListener('input',function(e){var v=parseFloat(e.target.value),z=/^mo-s([01])$/.exec(e.target.id);if(z){sizes[z[1]]=v>0?(unit==='in'?v:v/3.785411784):0;calc();return}var m=/^mo-([01])([012])$/.exec(e.target.id);if(!m)return;tanks[m[1]][m[2]]=v>0?(unit==='in'?v:v/2.54):0;calc()});
-root.addEventListener('change',function(e){if(e.target.name==='mo-unit'){unit=e.target.value;units()}});
-units();
-})();
-</script>
-</div>
-<div class="mo-calc" id="water-change-calculator">
-<style>
-.mo-calc{--ink:#1C211D;--sage:#A3BF9E;--forest:#2F5D3A;--magenta:#B23A6B;--paper:#F6F4EC;--line:#8b9184;color:var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.5;max-width:1072px;margin:0 auto;text-align:left;scroll-margin-top:40px}
-.mo-calc *{box-sizing:border-box}
-.mo-calc h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:0;margin:0;color:var(--ink)}
-.mo-calc p{margin:0;font-size:16px}
-.mo-calc h1{margin:0 0 16px}
-.mo-calc h2{margin:0 0 12px}
-.mo-calc .mo-top{font-size:18px;margin:0 0 56px}
-.mo-calc .mo-in{font-size:18px;margin:0 0 24px;max-width:720px}
-.mo-calc fieldset{border:0;margin:0;padding:0;min-width:0}
-.mo-units{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px!important}
-.mo-units label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
-.mo-units input{accent-color:var(--forest);width:18px;height:18px;margin:0}
-.mo-tanks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.mo-tank{background:var(--paper);border-top:5px solid var(--forest);border-radius:6px;padding:22px}
-.mo-tank.two{border-top-color:var(--magenta)}
-.mo-tank label{display:block;font-size:14px;margin:0 0 4px}
-.mo-tank select,.mo-tank input{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
-.mo-calc select:focus-visible,.mo-calc input:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
-.mo-pre{margin:14px 0}
-.mo-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mo-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0!important}
-.mo-out dt{font-size:14px;margin:0}
-.mo-out dd{margin:0;font-weight:600;font-size:19px;line-height:1.3}
-.mo-out small{display:block;font-weight:400;font-size:14px}
-.mo-result{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
-.mo-big{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:40px!important;line-height:1.1;margin:0 0 12px!important}
-.mo-calc .mo-more{margin-top:8px}
-.mo-calc .mo-note{font-size:14px;margin-top:24px}
-@media(max-width:700px){.mo-tanks,.mo-result{grid-template-columns:1fr}.mo-tank{padding:18px}.mo-big{font-size:32px!important}}
-.mo-water{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
-.mo-water label{display:block;font-size:14px;margin:0 0 4px}
-.mo-water input,.mo-how select{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:16px Inter,sans-serif;padding:0 10px;margin:0}
-.mo-how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.mo-calc .mo-one{margin-top:14px}
-.mo-tank .mo-big{margin:20px 0 8px!important}
-@media(max-width:700px){.mo-water{grid-template-columns:1fr;gap:12px}}
-</style>
-<h2>Water Change Calculator</h2>
-<p class="mo-in">See how much water to change to bring your nitrate down to a target, or what a water change you have planned will do.</p>
-<fieldset class="mo-units" aria-label="Units"><label><input type="radio" name="mo-wunit" value="gal" checked>Gallons</label><label><input type="radio" name="mo-wunit" value="L">Liters</label></fieldset>
-<div class="mo-water">
-<div><label for="mo-wv">Water in the tank (<span class="mo-u">gal</span>)</label><input id="mo-wv" type="number" min="0" step="any" inputmode="decimal" value="45"></div>
-<div><label for="mo-wc">Current nitrate (ppm)</label><input id="mo-wc" type="number" min="0" step="any" inputmode="decimal" value="40"></div>
-<div><label for="mo-wr">Nitrate in the new water (ppm)</label><input id="mo-wr" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
-</div>
-<div class="mo-tanks">
-<div class="mo-tank"><h3>Reach a target</h3>
-<div class="mo-one"><label for="mo-wt">Target nitrate (ppm)</label><input id="mo-wt" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
-<div aria-live="polite"><p class="mo-big" id="mo-wa"></p><p id="mo-wm"></p>
-<dl class="mo-out" id="mo-wo"><div><dt>Water to remove</dt><dd id="mo-wg"></dd></div><div><dt>Five-gallon buckets</dt><dd id="mo-wb"></dd></div></dl></div></div>
-<div class="mo-tank two"><h3>Try a water change</h3>
-<div class="mo-how"><div><label for="mo-wx">Water changed</label><input id="mo-wx" type="number" min="0" step="any" inputmode="decimal" value="25"></div><div><label for="mo-wk">Measured in</label><select id="mo-wk"><option value="p">Percent</option><option value="v">Gallons</option></select></div></div>
-<div aria-live="polite"><p class="mo-big" id="mo-wn"></p><p id="mo-ws"></p>
-<dl class="mo-out" id="mo-wq"><div><dt>Water to remove</dt><dd id="mo-wh"></dd></div><div><dt>Five-gallon buckets</dt><dd id="mo-wi"></dd></div></dl></div></div>
-</div>
-<p class="mo-note">Tap water can have nitrate in it, so test yours and enter it above. Leaving it at 0 assumes the new water has none. Use the actual amount of water in the tank, which is usually less than the size on the label. These numbers are for right after the change; nitrate will build back up as waste breaks down. ppm is the same as mg/L, and buckets are counted as a full 5 gallons.</p>
-<script>
-(function(){
-var root=document.getElementById('water-change-calculator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
-var L=3.785411784,unit='gal';
-function el(i){return root.querySelector('#mo-w'+i)}
-function num(i){var v=parseFloat(el(i).value);return v>=0&&isFinite(v)?v:NaN}
-function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
-function amount(g){return unit==='gal'?fmt(g,1)+' gal<small>'+fmt(g*L,1)+' L</small>':fmt(g*L,1)+' L<small>'+fmt(g,1)+' gal</small>'}
-function buckets(g){var b=g/5,n=Math.max(1,Math.ceil(b-.02));return n+(n===1?' bucket':' buckets')+(Math.abs(b-n)>.02?'<small>'+(b<.01?'less than 0.01':fmt(b,2))+' to be exact</small>':'')}
-function show(a,m,o,big,msg,g,ga,bu){el(a).textContent=big;el(m).textContent=msg;el(o).style.display=g>0?'':'none';if(g>0){el(ga).innerHTML=amount(g);el(bu).innerHTML=buckets(g)}}
-function calc(){
- var V=num('v')/(unit==='gal'?1:L),C=num('c'),R=num('r'),T=num('t'),X=num('x'),base=V>0&&!isNaN(C)&&!isNaN(R);
- var A=function(b,m,g){show('a','m','o',b,m,g,'g','b')},N=function(b,m,g){show('n','s','q',b,m,g,'h','i')};
- if(!base||isNaN(T))A('–','Fill in the tank, both nitrate readings and a target.',0);
- else if(T>=C)A('No change needed','Your nitrate is already at or below that target.',0);
- else if(R>=C)A('Won’t work','The new water has as much nitrate as the tank or more, so a water change won’t lower it.',0);
- else if(T<R)A('Can’t get there','The new water has '+fmt(R,1)+' ppm in it, so water changes can’t bring the tank below that.',0);
- else{var f=(C-T)/(C-R),h=1-Math.sqrt(1-f),m='Change this much to go from '+fmt(C,2)+' to '+fmt(T,2)+' ppm.';
-  if(f>.999999)m='Only replacing all of the water would get you there. Try a slightly higher target.';
-  else if(f>.5)m+=' That’s a big change. Two changes of about '+fmt(h*100,0)+'% each, one after the other, get you to the same place.';
-  A(fmt(f*100,1)+'% water change',m,f*V)}
- if(!base||isNaN(X))N('–','Fill in the tank, both nitrate readings and a water change.',0);
- else{var p=el('k').value==='p'?X/100:X/(unit==='gal'?1:L)/V;
-  if(p>1+1e-9)N('Too much','That’s more water than the tank holds.',0);
-  else{var E=C-p*(C-R),d=C-E;N(fmt(E,1)+' ppm nitrate','Expected after a '+fmt(p*100,1)+'% change'+(Math.abs(d)<.05?', about the same as now.':', '+(d>0?'down ':'up ')+fmt(Math.abs(d),1)+' ppm.'),p*V)}}
-}
-root.addEventListener('input',calc);
-root.addEventListener('change',function(e){
- if(e.target.name==='mo-wunit'&&e.target.value!==unit){var k=e.target.value==='L'?L:1/L;unit=e.target.value;
-  (el('k').value==='v'?['v','x']:['v']).forEach(function(i){var v=num(i);if(!isNaN(v))el(i).value=+(v*k).toFixed(1)});
-  root.querySelector('.mo-u').textContent=unit;el('k').options[1].text=unit==='gal'?'Gallons':'Liters'}
- calc()});
-calc();
-})();
-</script>
-</div>
+<div class="hub"><h1>Tools &amp; Calculators</h1>
+<p>A few calculators for planning and maintaining aquariums. I’ll be adding more over time.</p>
+<ul class="list">
+<li><a href="/footprint-calculator/"><svg viewBox="0 0 320 180" aria-hidden="true"><rect x="70" y="48" width="180" height="84" fill="#F6F4EC"/><rect x="70" y="48" width="120" height="84" fill="#2F5D3A" fill-opacity=".35" stroke="#2F5D3A" stroke-width="5"/><rect x="70" y="48" width="180" height="84" fill="none" stroke="#B23A6B" stroke-width="5" stroke-dasharray="14 9"/></svg><h2>Aquarium Footprint Calculator</h2><p>Compare the footprint and capacity of two tanks from their dimensions.</p></a></li>
+<li><a href="/water-change-calculator/"><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M118 62h84l-10 80h-64z" fill="#F6F4EC"/><path d="M121.500 90q10-7 19.250 0t19.250 0 19.250 0 19.250 0L192 142h-64z" fill="#2F5D3A" fill-opacity=".55"/><path d="M118 62h84l-10 80h-64z" fill="none" stroke="#2F5D3A" stroke-width="5" stroke-linejoin="round"/><path d="M118 62c0-46 84-46 84 0" fill="none" stroke="#2F5D3A" stroke-width="5"/></svg><h2>Water Change Calculator</h2><p>Find out how much water to change to lower your nitrate, and how many buckets that is.</p></a></li>
+</ul></div>
 </main>
 <footer>
 <a class="name" href="https://www.mattyosecos.com/">MattyO’s Ecos</a>
