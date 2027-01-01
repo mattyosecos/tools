@@ -6,7 +6,7 @@ html .header .header-announcement-bar-wrapper,html .header .header-background-so
 html .header-title-text a#site-title::before{background-image:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/logo.webp)!important;width:1.9em!important;height:2.46em!important;margin:-.5em .22em -.45em 0!important}
 html .header-nav-item a{font-weight:600}
 /* paper and ink grounds */
-html section.page-section .section-background{background-color:#F1E9D6!important}
+html section.page-section :is(.section-background,.sqs-section-background){background-color:#F1E9D6!important}
 html section.page-section[data-section-id="6981007c3293ee3b5e199461"] .section-background,
 html section.page-section[data-section-id="6b2a1e7464bbe13e268e9b15"] .section-background,
 html section.page-section[data-section-id="6a171a2f9edba967757f7f70"] .section-background,
@@ -27,28 +27,7 @@ html section.page-section[data-section-id="6ad665c67bca727e90f64bf8"] .section-b
 html section.page-section[data-section-id="6981007c3293ee3b5e199486"] .section-background,
 html section.page-section[data-section-id="6b272ea32ad894537791af43"] .section-background,
 html section.page-section[data-section-id="6b2732b402c33a0a54e7156c"] .section-background{background:#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px!important}
-html section.page-section[data-section-id="6981007c3293ee3b5e199461"] .section-border,
-html section.page-section[data-section-id="6b2a1e7464bbe13e268e9b15"] .section-border,
-html section.page-section[data-section-id="6a171a2f9edba967757f7f70"] .section-border,
-html section.page-section[data-section-id="6b276f69b94d2140c33337d5"] .section-border,
-html section.page-section[data-section-id="6981007c3293ee3b5e19945a"] .section-border,
-html section.page-section[data-section-id="6a0928379b0d09551da36100"] .section-border,
-html section.page-section[data-section-id="6a81e685ea6e240649a71549"] .section-border,
-html section.page-section[data-section-id="6a0928379b0d09551da360a1"] .section-border,
-html section.page-section[data-section-id="6a09339d604f7d709146c4ea"] .section-border,
-html section.page-section[data-section-id="6a09ec60ed3b9e7310d4af18"] .section-border,
-html section.page-section[data-section-id="6a1749368f40b769288dd85a"] .section-border,
-html section.page-section[data-section-id="6a283a5b2348cf163f483c04"] .section-border,
-html section.page-section[data-section-id="6a297fad4dd3c562ce30bdc4"] .section-border,
-html section.page-section[data-section-id="6a2b489f10f76c279f6862c4"] .section-border,
-html section.page-section[data-section-id="6b31849fdc309b6d1867e181"] .section-border,
-html section.page-section[data-section-id="6a81e685ea6e240649a7150e"] .section-border,
-html section.page-section[data-section-id="6ad665c67bca727e90f64bf8"] .section-border,
-html section.page-section[data-section-id="6981007c3293ee3b5e199486"] .section-border,
-html section.page-section[data-section-id="6b272ea32ad894537791af43"] .section-border,
-html section.page-section[data-section-id="6b2732b402c33a0a54e7156c"] .section-border,
-html section.page-section[data-section-id="6981007c3293ee3b5e19948d"] .section-border,
-html section.page-section[data-section-id="6b34048efb90dd6675189dda"] .section-border{background:transparent!important}
+html section.page-section>.section-border{background:#F1E9D6!important}
 html section.page-section[data-section-id="6981007c3293ee3b5e199461"] .section-background,
 html section.page-section[data-section-id="6b2a1e7464bbe13e268e9b15"] .section-background,
 html section.page-section[data-section-id="6a171a2f9edba967757f7f70"] .section-background,
@@ -193,28 +172,32 @@ html .fe-block-6a0556a1d8e3b280cfbb::before{content:"";position:absolute;z-index
 html .fe-block-8ab5ba5957906e0dd7fa::before{content:"";position:absolute;z-index:2;pointer-events:none;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/i-isopod.webp) center bottom/contain no-repeat!important;width:132px!important;height:88px!important;top:auto!important;right:auto!important;bottom:calc(100% - 7px)!important;transform:none!important}
 html .blog-side-by-side-wrapper div::before,html .summary-item::before{background-image:none!important}
 /* photos and buttons print with a rough edge */
-#page .sqs-block-image .sqs-image-content,#page .summary-thumbnail-container,#page .image-wrapper,#page .grid-item .grid-image,#page .product-list-item-image,#page .sqs-block-gallery .slide{-webkit-mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/mask.webp) center/100% 100% no-repeat;mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/mask.webp) center/100% 100% no-repeat;border-radius:0!important}
+#page .sqs-block-image .sqs-image-content,#page .summary-thumbnail-container,#page .image-wrapper,#page .grid-item .grid-image,#page .product-list-item-image,#page .product-block .image-container,#page .sqs-block-gallery .slide{-webkit-mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/mask.webp) center/100% 100% no-repeat;mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/mask.webp) center/100% 100% no-repeat;border-radius:0!important}
 #siteWrapper .sqs-block-button-element,#siteWrapper .newsletter-form-button,#siteWrapper .sqs-add-to-cart-button,#siteWrapper .sqs-editable-button,#siteWrapper .form-submit-button,#siteWrapper .blog-item-category,#page .cat-nav a{font-family:"Londrina Solid",sans-serif!important;font-weight:900!important;letter-spacing:.04em!important;border-radius:0!important}
 #siteWrapper .sqs-block-button-element,#siteWrapper .newsletter-form-button,#siteWrapper .sqs-add-to-cart-button,#siteWrapper .form-submit-button{border:0!important;font-size:22px!important;background:#D8912F!important;color:#183626!important;-webkit-mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat;mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat}
 #siteWrapper .sqs-button-element--secondary{background:#F1E9D6!important;color:#1F4530!important}
-html section.page-section[data-section-id="6981007c3293ee3b5e19948d"] .sqs-block-button-element{background:#1F4530!important;color:#F1E9D6!important}
-#siteWrapper .product-list-item-title,#siteWrapper .list-item-content__title,#siteWrapper .grid-title{font-size:25px!important}
+#siteWrapper section[data-section-id="6981007c3293ee3b5e19948d"] a.sqs-block-button-element{background:#1F4530!important;color:#F1E9D6!important}
+#siteWrapper .product-list-item-title,#siteWrapper .list-item-content__title,#siteWrapper .product-block .product-title,#siteWrapper .summary-title a{font-family:"Londrina Solid",sans-serif!important;font-weight:900!important;letter-spacing:.01em!important}
+#siteWrapper .product-block .product-title,#siteWrapper .summary-title a,#siteWrapper .grid-title{font-size:25px!important}
+#siteWrapper .sqs-block-code a{font:900 21px/1 "Londrina Solid",sans-serif!important;letter-spacing:.03em;border:0!important;border-radius:0!important;background:#D8912F!important;color:#183626!important;-webkit-mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat;mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat}
+html section.page-section[data-section-id="6b34048efb90dd6675189dda"]{position:relative;padding-bottom:13vw!important}
+html section.page-section[data-section-id="6b34048efb90dd6675189dda"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/sign.webp) center bottom -1px/100% auto no-repeat}
 /* blog posts */
 body#item-6b30aa64d4029010d25eb700 section.page-section:first-of-type,body#item-6b31302b8b2fec7015945d99 section.page-section:first-of-type,body#item-6b32a808b4cf66604fad880a section.page-section:first-of-type,body#item-6ad17230bdbedf7737227241 section.page-section:first-of-type,body#item-6b31301f29f7a7102141594c section.page-section:first-of-type,body#item-6a7cc8597aea306329a66298 section.page-section:first-of-type,body#item-6a1753c0f222f55aac67b6e9 section.page-section:first-of-type{position:relative}
-html body#item-6b30aa64d4029010d25eb700 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:31.2vw!important;position:relative}
-html body#item-6b30aa64d4029010d25eb700 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:35.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-dimensions.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
-html body#item-6b31302b8b2fec7015945d99 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:33.2vw!important;position:relative}
-html body#item-6b31302b8b2fec7015945d99 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:37.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-mushrooms.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
-html body#item-6b32a808b4cf66604fad880a section[data-section-id="6a987b084646d64e4001549f"]{padding-top:34.3vw!important;position:relative}
-html body#item-6b32a808b4cf66604fad880a section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:38.3vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-wetlands.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
-html body#item-6ad17230bdbedf7737227241 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:31.2vw!important;position:relative}
-html body#item-6ad17230bdbedf7737227241 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:35.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-renters.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
-html body#item-6b31301f29f7a7102141594c section[data-section-id="6a987b084646d64e4001549f"]{padding-top:31.2vw!important;position:relative}
-html body#item-6b31301f29f7a7102141594c section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:35.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-sourdough.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
-html body#item-6a7cc8597aea306329a66298 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:33.2vw!important;position:relative}
-html body#item-6a7cc8597aea306329a66298 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:37.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-water.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
-html body#item-6a1753c0f222f55aac67b6e9 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:32.2vw!important;position:relative}
-html body#item-6a1753c0f222f55aac67b6e9 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:36.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-decline.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
+html body#item-6b30aa64d4029010d25eb700 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:33.2vw!important;position:relative}
+html body#item-6b30aa64d4029010d25eb700 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:33.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-dimensions.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
+html body#item-6b31302b8b2fec7015945d99 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:35.2vw!important;position:relative}
+html body#item-6b31302b8b2fec7015945d99 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:35.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-mushrooms.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
+html body#item-6b32a808b4cf66604fad880a section[data-section-id="6a987b084646d64e4001549f"]{padding-top:36.3vw!important;position:relative}
+html body#item-6b32a808b4cf66604fad880a section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:36.3vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-wetlands.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
+html body#item-6ad17230bdbedf7737227241 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:33.2vw!important;position:relative}
+html body#item-6ad17230bdbedf7737227241 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:33.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-renters.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
+html body#item-6b31301f29f7a7102141594c section[data-section-id="6a987b084646d64e4001549f"]{padding-top:33.2vw!important;position:relative}
+html body#item-6b31301f29f7a7102141594c section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:33.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-sourdough.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
+html body#item-6a7cc8597aea306329a66298 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:35.2vw!important;position:relative}
+html body#item-6a7cc8597aea306329a66298 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:35.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-water.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
+html body#item-6a1753c0f222f55aac67b6e9 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:34.2vw!important;position:relative}
+html body#item-6a1753c0f222f55aac67b6e9 section[data-section-id="6a987b084646d64e4001549f"]::before{content:"";position:absolute;left:0;right:0;top:0;height:34.2vw;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/post-decline.webp) center bottom -1px/100% auto no-repeat,#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px;z-index:1;pointer-events:none}
 html section[data-section-id="6a987b084646d64e4001549f"] .content-wrapper{position:relative;z-index:2}
 html section[data-section-id="6a987b084646d64e4001549f"] .entry-title{font-size:clamp(44px,5.2vw,92px)!important;color:#1F4530}
 html section[data-section-id="6a987b084646d64e4001549f"] .blog-item-category{background:#BF3326!important;color:#F1E9D6!important;padding:5px 14px 4px!important;font-size:18px!important;display:inline-block;-webkit-mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat;mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat}
@@ -223,7 +206,6 @@ html section[data-section-id="6a987b084646d64e4001549f"] .blog-item-content ul{l
 html section[data-section-id="6a987b084646d64e4001549f"] .blog-item-content ul li{list-style:none;background:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/leaf-li.webp) 0 .22em/21px auto no-repeat;padding-left:30px;margin-left:-22px}
 html section[data-section-id="6a987b084646d64e4001549f"] .blog-item-content ul li::marker{content:""}
 html section[data-section-id="6a987b084646d64e4001549f"] .blog-item-content a{color:#A32A1F}
-html section[data-section-id="6a987b084646d64e4001549f"] .blog-item-content>.sqs-layout>.row:first-child .sqs-block-html:first-child p:first-of-type::first-letter{font:900 4.6em/.74 "Londrina Solid",sans-serif;float:left;padding:.06em .09em 0 0;color:#BF3326}
 @media (max-width:767px){
 html section.page-section[data-section-id="6981007c3293ee3b5e199461"],
 html section.page-section[data-section-id="6b2a1e7464bbe13e268e9b15"],
@@ -281,6 +263,7 @@ html section.page-section[data-section-id="6981007c3293ee3b5e199486"]::after{bac
 html section.page-section[data-section-id="6b272ea32ad894537791af43"]::after{background-size:auto 96px!important;background-position:0 top!important}
 html section.page-section[data-section-id="6b272ea32ad894537791af43"]{padding-top:60px!important}
 html section.page-section[data-section-id="6981007c3293ee3b5e19948d"]{padding-bottom:170px!important}html section.page-section[data-section-id="6981007c3293ee3b5e19948d"]::after{background-size:auto 190px!important;background-position:0 bottom -1px!important}
+html section.page-section[data-section-id="6b34048efb90dd6675189dda"]{padding-bottom:130px!important}html section.page-section[data-section-id="6b34048efb90dd6675189dda"]::after{background-size:auto 140px;background-position:100% bottom -1px}
 html .fe-block::before{width:96px!important;height:64px!important}
 html body#item-6b30aa64d4029010d25eb700 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:336px!important}
 html body#item-6b30aa64d4029010d25eb700 section[data-section-id="6a987b084646d64e4001549f"]::before{height:348px;background-size:auto 252px,900px;background-position:60% bottom -1px,center}
