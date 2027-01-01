@@ -27,6 +27,50 @@ html section.page-section[data-section-id="6ad665c67bca727e90f64bf8"] .section-b
 html section.page-section[data-section-id="6981007c3293ee3b5e199486"] .section-background,
 html section.page-section[data-section-id="6b272ea32ad894537791af43"] .section-background,
 html section.page-section[data-section-id="6b2732b402c33a0a54e7156c"] .section-background{background:#1F4530 url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/tile.webp) center/900px!important}
+html section.page-section[data-section-id="6981007c3293ee3b5e199461"] .section-border,
+html section.page-section[data-section-id="6b2a1e7464bbe13e268e9b15"] .section-border,
+html section.page-section[data-section-id="6a171a2f9edba967757f7f70"] .section-border,
+html section.page-section[data-section-id="6b276f69b94d2140c33337d5"] .section-border,
+html section.page-section[data-section-id="6981007c3293ee3b5e19945a"] .section-border,
+html section.page-section[data-section-id="6a0928379b0d09551da36100"] .section-border,
+html section.page-section[data-section-id="6a81e685ea6e240649a71549"] .section-border,
+html section.page-section[data-section-id="6a0928379b0d09551da360a1"] .section-border,
+html section.page-section[data-section-id="6a09339d604f7d709146c4ea"] .section-border,
+html section.page-section[data-section-id="6a09ec60ed3b9e7310d4af18"] .section-border,
+html section.page-section[data-section-id="6a1749368f40b769288dd85a"] .section-border,
+html section.page-section[data-section-id="6a283a5b2348cf163f483c04"] .section-border,
+html section.page-section[data-section-id="6a297fad4dd3c562ce30bdc4"] .section-border,
+html section.page-section[data-section-id="6a2b489f10f76c279f6862c4"] .section-border,
+html section.page-section[data-section-id="6b31849fdc309b6d1867e181"] .section-border,
+html section.page-section[data-section-id="6a81e685ea6e240649a7150e"] .section-border,
+html section.page-section[data-section-id="6ad665c67bca727e90f64bf8"] .section-border,
+html section.page-section[data-section-id="6981007c3293ee3b5e199486"] .section-border,
+html section.page-section[data-section-id="6b272ea32ad894537791af43"] .section-border,
+html section.page-section[data-section-id="6b2732b402c33a0a54e7156c"] .section-border,
+html section.page-section[data-section-id="6981007c3293ee3b5e19948d"] .section-border,
+html section.page-section[data-section-id="6b34048efb90dd6675189dda"] .section-border{background:transparent!important}
+html section.page-section[data-section-id="6981007c3293ee3b5e199461"] .section-background,
+html section.page-section[data-section-id="6b2a1e7464bbe13e268e9b15"] .section-background,
+html section.page-section[data-section-id="6a171a2f9edba967757f7f70"] .section-background,
+html section.page-section[data-section-id="6b276f69b94d2140c33337d5"] .section-background,
+html section.page-section[data-section-id="6981007c3293ee3b5e19945a"] .section-background,
+html section.page-section[data-section-id="6a0928379b0d09551da36100"] .section-background,
+html section.page-section[data-section-id="6a81e685ea6e240649a71549"] .section-background,
+html section.page-section[data-section-id="6a0928379b0d09551da360a1"] .section-background,
+html section.page-section[data-section-id="6a09339d604f7d709146c4ea"] .section-background,
+html section.page-section[data-section-id="6a09ec60ed3b9e7310d4af18"] .section-background,
+html section.page-section[data-section-id="6a1749368f40b769288dd85a"] .section-background,
+html section.page-section[data-section-id="6a283a5b2348cf163f483c04"] .section-background,
+html section.page-section[data-section-id="6a297fad4dd3c562ce30bdc4"] .section-background,
+html section.page-section[data-section-id="6a2b489f10f76c279f6862c4"] .section-background,
+html section.page-section[data-section-id="6b31849fdc309b6d1867e181"] .section-background,
+html section.page-section[data-section-id="6a81e685ea6e240649a7150e"] .section-background,
+html section.page-section[data-section-id="6ad665c67bca727e90f64bf8"] .section-background,
+html section.page-section[data-section-id="6981007c3293ee3b5e199486"] .section-background,
+html section.page-section[data-section-id="6b272ea32ad894537791af43"] .section-background,
+html section.page-section[data-section-id="6b2732b402c33a0a54e7156c"] .section-background,
+html section.page-section[data-section-id="6981007c3293ee3b5e19948d"] .section-background,
+html section.page-section[data-section-id="6b34048efb90dd6675189dda"] .section-background{inset:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important}
 html section.page-section[data-section-id="6981007c3293ee3b5e199486"] .section-background>*{display:none!important}
 html section.page-section[data-section-id="6981007c3293ee3b5e19948d"] .section-background{background:#D8912F!important}
 html section.page-section[data-section-id="6b34048efb90dd6675189dda"] .section-background{background:#BF3326!important}
@@ -154,6 +198,7 @@ html .blog-side-by-side-wrapper div::before,html .summary-item::before{backgroun
 #siteWrapper .sqs-block-button-element,#siteWrapper .newsletter-form-button,#siteWrapper .sqs-add-to-cart-button,#siteWrapper .form-submit-button{border:0!important;font-size:22px!important;background:#D8912F!important;color:#183626!important;-webkit-mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat;mask:url(https://raw.githubusercontent.com/mattyosecos/tools/claude/project-thread-9agsvx/art/btn.webp) center/100% 100% no-repeat}
 #siteWrapper .sqs-button-element--secondary{background:#F1E9D6!important;color:#1F4530!important}
 html section.page-section[data-section-id="6981007c3293ee3b5e19948d"] .sqs-block-button-element{background:#1F4530!important;color:#F1E9D6!important}
+#siteWrapper .product-list-item-title,#siteWrapper .list-item-content__title,#siteWrapper .grid-title{font-size:25px!important}
 /* blog posts */
 body#item-6b30aa64d4029010d25eb700 section.page-section:first-of-type,body#item-6b31302b8b2fec7015945d99 section.page-section:first-of-type,body#item-6b32a808b4cf66604fad880a section.page-section:first-of-type,body#item-6ad17230bdbedf7737227241 section.page-section:first-of-type,body#item-6b31301f29f7a7102141594c section.page-section:first-of-type,body#item-6a7cc8597aea306329a66298 section.page-section:first-of-type,body#item-6a1753c0f222f55aac67b6e9 section.page-section:first-of-type{position:relative}
 html body#item-6b30aa64d4029010d25eb700 section[data-section-id="6a987b084646d64e4001549f"]{padding-top:31.2vw!important;position:relative}
