@@ -1,37 +1,37 @@
 :root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:#EAE6DA;color:#1C211D;font:16px/1.5 Inter,sans-serif}
-h1,h2,.name{font-family:"Space Grotesk",sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.04em}
+body{margin:0;background:#F1E9D6;color:#1C211D;font:16px/1.5 Inter,sans-serif}
+h1,h2,.name{font-family:"Londrina Solid",sans-serif;font-weight:900;line-height:1.1;letter-spacing:.005em}
 h1{font-size:clamp(38px,4.6vw,72px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4vw;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 4vw;position:relative}
 .name{display:flex;align-items:center;gap:14px;font-size:clamp(26px,2.05vw,39px);color:inherit;text-decoration:none;white-space:nowrap}
-.name img{height:64px;width:auto}
+.name img{height:76px;width:auto}
 nav{display:flex;gap:4px 2vw;font-size:clamp(16px,1.08vw,20px)}
 nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
 nav a:hover,nav a[aria-current]{border-color:currentColor}
 #menu{display:none}
 main{padding:56px 20px 96px}
-footer{background:#2F5D3A;color:#fff;text-align:center;padding:36px 20px 40px}
+footer{background:#1F4530 url(/art/tile.webp) center/900px;color:#fff;text-align:center;padding:36px 20px 40px}
 footer .name{justify-content:center;font-size:clamp(32px,2.8vw,52px)}
 footer p{font-size:18px;margin:18px 0 32px}
 footer p a{color:#fff}
 footer div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:18px}
-footer div a{color:#A3BF9E}
-:focus-visible{outline:3px solid #B23A6B;outline-offset:3px}
+footer div a{color:#9DB890}
+:focus-visible{outline:3px solid #BF3326;outline-offset:3px}
 @media(max-width:1000px){
 nav{flex-wrap:wrap;justify-content:flex-end}
 main{padding-top:28px}}
 @media(max-width:799px){
 header{padding:22px 6vw}
-header .name{gap:8px;font-size:17.7px;letter-spacing:-.05em}
-.name img{height:39px;width:auto}
+header .name{gap:8px;font-size:22px}
+.name img{height:46px;width:auto}
 header .name,#menu{position:relative;z-index:3}
 #menu{display:block;width:47px;height:44px;margin:-3px 0;padding:0;background:none;border:0;color:inherit;cursor:pointer}
 #menu span{position:absolute;left:6px;top:21px;width:35px;height:1px;background:currentColor;transform:translateY(-6px);transition:transform .2s}
 #menu span+span{transform:translateY(6px)}
 #menu[aria-expanded=true] span{transform:rotate(45deg) scaleX(.8)}
 #menu[aria-expanded=true] span+span{transform:rotate(-45deg) scaleX(.8)}
-nav{display:none;position:fixed;z-index:2;inset:0;flex-flow:column;justify-content:flex-start;align-items:center;gap:0;overflow:auto;background:#EAE6DA;padding:84px 6vw 20px;font-size:min(8.5vw,40px);line-height:1}
+nav{display:none;position:fixed;z-index:2;inset:0;flex-flow:column;justify-content:flex-start;align-items:center;gap:0;overflow:auto;background:#F1E9D6;padding:84px 6vw 20px;font-size:min(8.5vw,40px);line-height:1}
 nav.open{display:flex}
 nav a{padding:11px 0;border:0}
 nav a:first-child{margin-top:auto}nav a:last-child{margin-bottom:auto}
@@ -39,26 +39,36 @@ nav a:first-child{margin-top:auto}nav a:last-child{margin-bottom:auto}
 @media(prefers-reduced-motion:reduce){#menu span{transition:none}}
 .hub,.back{max-width:1072px;margin:0 auto}
 .back{margin-bottom:28px}
-.back a{color:#2F5D3A}
+.back a{color:#1F4530}
 .hub h1{margin:0 0 16px}
 .hub>p{font-size:18px;margin:0 0 40px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;list-style:none;margin:0;padding:0}
-.list a{display:block;height:100%;background:#F6F4EC;border-radius:6px;overflow:hidden;color:inherit;text-decoration:none}
+.list a{display:block;height:100%;background:#FBF6E8;border-radius:6px;overflow:hidden;color:inherit;text-decoration:none}
 .list a:hover h2,.list a:focus-visible h2{text-decoration:underline}
-.list svg{display:block;width:100%;height:auto;background:#A3BF9E}
+.list svg{display:block;width:100%;height:auto;background:#9DB890}
 .list h2{font-size:26px;letter-spacing:-.02em;margin:22px 22px 8px}
 .list p{margin:0 22px 24px}
 .guide{max-width:1072px;margin:72px auto 0}
 .guide>*{max-width:720px}
 .guide h2{font-size:clamp(28px,2.6vw,38px);margin:56px 0 14px}
-.guide h3{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:22px;line-height:1.2;margin:28px 0 6px}
+.guide h3{font-family:"Londrina Solid",sans-serif;font-weight:900;font-size:22px;line-height:1.2;margin:28px 0 6px}
 .guide p{font-size:18px;margin:0 0 14px}
 .guide .small{font-size:14px}
-.guide a{color:#2F5D3A}
-.scroll{overflow-x:auto;margin:20px 0 14px;background:#F6F4EC;border-radius:6px}
+.guide a{color:#1F4530}
+.scroll{overflow-x:auto;margin:20px 0 14px;background:#FBF6E8;border-radius:6px}
 .guide table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.guide th,.guide td{text-align:left;padding:11px 16px;border-top:1px solid #d9d5c7;white-space:nowrap;font-weight:400}
+.guide th,.guide td{text-align:left;padding:11px 16px;border-top:1px solid #d8cdb2;white-space:nowrap;font-weight:400}
 .guide thead th{border-top:0;font-weight:600}
 .more{margin-top:72px}
 .more>h2{font-size:clamp(28px,2.6vw,38px);margin:0 0 20px}
 .more .list h2{font-size:26px}
+/* block print */
+.band{height:31.3vw;background:url(/art/post-water.webp) center bottom -2px/100% auto no-repeat,#1F4530 url(/art/tile.webp) center/900px}
+.band.small{height:17vw;background-image:url(/art/t10.webp),url(/art/tile.webp)}
+h1,.guide h2,.more>h2{color:#1F4530}
+.list a{border-radius:0;-webkit-mask:url(/art/mask.webp) center/100% 100% no-repeat;mask:url(/art/mask.webp) center/100% 100% no-repeat}
+.list svg{background:#D8912F;filter:url(#ink)}
+.list h2{font-size:30px;letter-spacing:.01em}
+.guide h2{padding-bottom:18px;background:url(/art/rule.webp) left bottom/190px 11px no-repeat}
+.mo-tank,.scroll{border-radius:0!important}
+@media(max-width:799px){.band{height:69vw;background-image:url(/art/post-water-m.webp),url(/art/tile.webp)}.band.small{height:46vw;background-image:url(/art/t10-m.webp),url(/art/tile.webp)}}
